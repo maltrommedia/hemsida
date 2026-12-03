@@ -1,0 +1,550 @@
+/* =====================================================================
+   Maltrom Media – stilmall (style.css)
+   Här ändrar du hur sidan ser ut. Alla sidor använder samma fil.
+
+   SNABBGUIDE – vad ändrar jag?
+   - Färg på neonljuset (knappar, bakgrund, markeringar):  --neon och --neon-glow (rad ~40)
+   - Hur starkt och hur brett det blå ljuset är i sidorna:  --edge-strength och --edge-width (rad ~46)
+   - Textfärg / grå text:  --ink och --muted
+   - Hur runda hörnen är:  --radius
+   - Hur bred sidan är på stor skärm:  --max
+   - Typsnitt: rubriker = "Tektur" (se h1,h2,h3 längre ner), övrig text = Arial (se body)
+   ===================================================================== */
+
+@font-face {
+  font-family: "Tektur";
+  src: url("assets/fonts/tektur-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --ink: #0b0b0c;            /* svart text och svarta knappar */
+  --muted: #5b5f66;          /* grå text */
+  --line: #e7e8e4;           /* tunna linjer runt kort */
+  --bg: #ffffff;             /* bakgrund */
+  --soft: #f3f8fc;           /* mycket ljusblå bakgrund på rutor */
+  --neon: #5cd6ff;           /* ljusblå neonfärg (knappar, markeringar) */
+  --neon-glow: rgba(92, 214, 255, 0.55);   /* glöden runt neonfärgen */
+  --edge-strength: 0.38;     /* hur starkt det blå ljuset är längst ut i vänster/höger kant (0 = inget, 1 = max) */
+  --edge-width: 30%;         /* hur långt in det blå ljuset når från varje sida */
+  --radius: 14px;            /* rundade hörn */
+  --max: 1080px;             /* max bredd på innehållet */
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+/* ÖVRIG TEXT – Arial. Om Arial saknas används ett vanligt typsnitt i stället. */
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, "Helvetica Neue", sans-serif;
+  font-weight: 400;
+  color: var(--ink);
+  background: var(--bg);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* BAKGRUND – ljusblått neonljus som täcker hela vänstra och hela högra sidan.
+   Ljuset är starkast längst ut i kanten och tonar ut mot mitten.
+   Justera styrka och bredd med --edge-strength och --edge-width högst upp. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgba(92, 214, 255, var(--edge-strength)) 0%,
+    rgba(92, 214, 255, 0) var(--edge-width),
+    rgba(92, 214, 255, 0) calc(100% - var(--edge-width)),
+    rgba(92, 214, 255, var(--edge-strength)) 100%
+  );
+}
+
+a { color: inherit; }
+
+.wrap {
+  width: min(100% - 40px, var(--max));
+  margin-inline: auto;
+}
+
+/* RUBRIKER – här sätts typsnittet Tektur. Byt namn här om du vill ha ett annat typsnitt på rubriker. */
+h1, h2, h3 {
+  font-family: "Tektur", Arial, Helvetica, sans-serif;
+  font-weight: 700;
+  line-height: 1.15;
+  margin: 0 0 0.5em;
+  letter-spacing: -0.01em;
+}
+h1 { font-size: clamp(2.1rem, 6vw, 3.6rem); }
+h2 { font-size: clamp(1.5rem, 3.6vw, 2.1rem); }
+h3 { font-size: 1.15rem; }
+
+p { margin: 0 0 1em; }
+
+.eyebrow {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--neon);
+  box-shadow: 0 0 18px var(--neon-glow);
+}
+
+.lead {
+  font-size: 1.15rem;
+  color: var(--muted);
+  max-width: 62ch;
+}
+
+/* Header */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.site-header .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-block: 12px;
+}
+.brand img { display: block; height: 44px; width: auto; }
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.nav a {
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.95rem;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  transition: box-shadow 0.2s, background 0.2s, border-color 0.2s;
+}
+.nav a:hover { border-color: var(--line); }
+.nav a[aria-current="page"] {
+  background: var(--neon);
+  box-shadow: 0 0 16px var(--neon-glow);
+}
+
+/* SPRÅKKNAPP (SV / EN) i menyn */
+.lang-btn {
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  padding: 7px 14px;
+  margin-left: 6px;
+  transition: background 0.2s, box-shadow 0.2s;
+}
+.lang-btn:hover,
+.lang-btn:focus-visible {
+  background: var(--neon);
+  box-shadow: 0 0 16px var(--neon-glow);
+}
+
+/* Sektioner */
+section { padding-block: clamp(48px, 8vw, 88px); }
+.hero { padding-top: clamp(48px, 9vw, 110px); }
+
+.section-head { margin-bottom: 32px; }
+
+/* Knappar */
+.btn {
+  display: inline-block;
+  font-family: inherit;
+  font-weight: 500;
+  font-size: 1rem;
+  text-decoration: none;
+  cursor: pointer;
+  color: #fff;
+  background: var(--ink);
+  border: 1px solid var(--ink);
+  padding: 12px 24px;
+  border-radius: 999px;
+  transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+}
+.btn:hover,
+.btn:focus-visible {
+  background: var(--neon);
+  color: var(--ink);
+  box-shadow: 0 0 22px var(--neon-glow);
+}
+.btn.ghost {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--ink);
+}
+.btn.ghost:hover { background: var(--neon); }
+
+.btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
+
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+/* Priskort */
+.prices {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 28px 24px;
+  transition: box-shadow 0.25s, transform 0.25s, border-color 0.25s;
+}
+.card:hover {
+  box-shadow: 0 0 0 1px var(--neon), 0 10px 40px var(--neon-glow);
+  transform: translateY(-3px);
+  border-color: var(--neon);
+}
+.price-card .days {
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+.price-card .price {
+  font-size: 2.8rem;
+  font-weight: 700;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.price-card .vat {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-bottom: 18px;
+}
+.price-card .desc {
+  color: var(--muted);
+  min-height: 3.2em;
+  margin-bottom: 22px;
+}
+
+/* SIFFROR (tre rutor på startsidan, som hos Bauer).
+   Siffrorna och texterna ändras i index.html, själva talen i config.js. */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.stat {
+  background: linear-gradient(135deg, #c9efff 0%, #8fdcff 100%);
+  border: 1px solid rgba(92, 214, 255, 0.9);
+  border-radius: var(--radius);
+  padding: 32px 26px;
+  box-shadow: 0 10px 36px var(--neon-glow);
+}
+.stat .num {
+  display: block;
+  font-family: "Tektur", Arial, Helvetica, sans-serif;
+  font-weight: 700;
+  font-size: clamp(2.2rem, 6vw, 3.4rem);
+  line-height: 1;
+  margin-bottom: 10px;
+}
+.stat .label { margin: 0; font-size: 1rem; }
+
+/* Markerad platshållare (t.ex. [ANTAL]) – syns tydligt så du hittar den */
+[data-stat].is-placeholder {
+  background: #fff4b8;
+  border-radius: 6px;
+  padding: 0 6px;
+}
+
+/* Info-lista (annonsformat) */
+.spec {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.spec .card h3 { margin-bottom: 6px; }
+.spec .card p { margin: 0; color: var(--muted); }
+.spec .big {
+  display: block;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+
+/* Platser / mockups */
+.places {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 340px));
+  gap: 24px;
+}
+.place figcaption {
+  margin-top: 10px;
+  font-weight: 500;
+}
+.place { margin: 0; }
+
+/* Platshållarbilder */
+.ph {
+  position: relative;
+  width: 100%;
+  border-radius: var(--radius);
+  border: 1px dashed #c9cbc4;
+  background:
+    repeating-linear-gradient(45deg, rgba(0,0,0,0.025) 0 12px, rgba(0,0,0,0) 12px 24px),
+    var(--soft);
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  font-size: 0.9rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.ph.vertical { aspect-ratio: 3 / 4; }
+.ph.wide { aspect-ratio: 16 / 9; }
+.ph.square { aspect-ratio: 1 / 1; }
+.ph.banner { aspect-ratio: 21 / 9; }
+.hero-img { margin-top: 36px; }
+
+/* Steg */
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  counter-reset: step;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.steps li {
+  counter-increment: step;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 24px;
+}
+.steps li::before {
+  content: counter(step);
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin-bottom: 14px;
+  border-radius: 50%;
+  background: var(--neon);
+  box-shadow: 0 0 14px var(--neon-glow);
+  font-weight: 700;
+}
+.steps h3 { margin-bottom: 6px; }
+.steps p { margin: 0; color: var(--muted); }
+
+/* Formulär */
+.form-card {
+  max-width: 560px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 28px;
+}
+.field { margin-bottom: 18px; }
+label {
+  display: block;
+  font-weight: 500;
+  font-size: 0.92rem;
+  margin-bottom: 6px;
+}
+input, select, textarea {
+  width: 100%;
+  font-family: inherit;
+  font-size: 1rem;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid #cfd1ca;
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--ink);
+  box-shadow: 0 0 0 3px var(--neon-glow);
+}
+.fine {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin: 14px 0 0;
+}
+.form-status {
+  margin-top: 14px;
+  font-weight: 500;
+  min-height: 1.4em;
+}
+.form-status.ok { color: #1c6b00; }
+.form-status.err { color: #a32100; }
+
+/* Villkor */
+.terms {
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 8px 28px;
+  max-width: 760px;
+}
+.terms-list {
+  list-style: none;
+  counter-reset: term;
+  margin: 0;
+  padding: 0;
+}
+.terms-list li {
+  counter-increment: term;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+}
+.terms-list li:last-child { border-bottom: 0; }
+.terms-list h3 { font-size: 1.05rem; margin-bottom: 6px; }
+.terms-list h3::before { content: counter(term) ". "; }
+.terms-list p { margin: 0; color: #2c2f33; }
+.terms a { text-underline-offset: 3px; }
+
+/* TJÄNSTER (Produktion-sidan): tre kort med bild */
+.services {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.service { margin: 0; }
+.service .ph { margin-bottom: 16px; }
+.service h3 { margin-bottom: 8px; }
+.service p { margin: 0; color: var(--muted); }
+
+/* OM OSS: text + bild bredvid varandra */
+.split {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 40px;
+  align-items: start;
+}
+.split p { color: #2c2f33; max-width: 62ch; }
+
+/* Portfolio / tidigare jobb */
+.work-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+.work { margin: 0; }
+.work .ph { margin-bottom: 12px; }
+.work h3 { margin: 0; }
+
+/* Kontakt */
+.contact-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 20px;
+  display: grid;
+  gap: 8px;
+  font-size: 1.1rem;
+}
+.contact-list a { text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.contact-list a:hover { background: var(--neon); }
+
+/* FOOTER (längst ner) – tre kolumner: logotyp + sociala medier, kontakt, länkar */
+.site-footer {
+  border-top: 1px solid var(--line);
+  padding-block: 40px 28px;
+  font-size: 0.92rem;
+  background: rgba(255, 255, 255, 0.85);
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1.3fr;
+  gap: 32px;
+}
+.site-footer img { height: 38px; width: auto; display: block; margin-bottom: 18px; }
+.f-title {
+  font-weight: 700;
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin: 0 0 10px;
+}
+.f-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.site-footer a { text-underline-offset: 3px; }
+.site-footer a:hover { background: var(--neon); }
+.site-footer .copy {
+  grid-column: 1 / -1;
+  color: var(--muted);
+  margin: 8px 0 0;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
+.social-title { font-weight: 700; margin: 0 0 8px; }
+.social-links { display: flex; gap: 10px; flex-wrap: wrap; }
+.social-link {
+  text-decoration: none;
+  font-weight: 700;
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--ink);
+  transition: background 0.2s, box-shadow 0.2s;
+}
+.site-footer a.social-link:hover,
+.site-footer a.social-link:focus-visible {
+  background: var(--neon);
+  box-shadow: 0 0 18px var(--neon-glow);
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Mobil */
+@media (max-width: 820px) {
+  .prices, .spec, .steps, .work-grid, .stats, .services { grid-template-columns: 1fr; }
+  .split { grid-template-columns: 1fr; gap: 24px; }
+  .footer-grid { grid-template-columns: 1fr; gap: 26px; }
+  .places { grid-template-columns: 1fr 1fr; }
+  .price-card .desc { min-height: 0; }
+}
+@media (max-width: 560px) {
+  .site-header .wrap { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .brand img { height: 38px; }
+  .places { grid-template-columns: 1fr; }
+  :root { --edge-width: 24%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .card, .btn, .nav a { transition: none; }
+  .card:hover { transform: none; }
+}

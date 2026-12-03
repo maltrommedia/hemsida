@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="title.index">Maltrom Media – Reklamplats på skärmar i Malmö</title>
+  <meta name="description" content="Maltrom Media är ett reklamskärmsföretag. Din annons visas i butiks- och restaurangfönster runt omkring Malmö.">
+
+  <!-- IKONEN PÅ WEBBLÄSARENS FLIK: filen assets/favicon.png (samma logotyp som i toppen).
+       Vill du byta ikon: ersätt den filen med en ny bild med samma namn. -->
+  <link rel="icon" type="image/png" sizes="256x256" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+  <!-- Utseendet (färger, typsnitt, bakgrund) styrs av style.css -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===================== MENY LÄNGST UPP (samma på alla sidor) =====================
+       Logotypen är filen assets/logo.png. Menylänkarna ändrar du här.
+       Språkknappen (SV/EN) fungerar automatiskt via lang.js. -->
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html" aria-label="Maltrom Media – startsidan">
+        <img src="assets/logo.png" alt="Maltrom Media" width="119" height="44">
+      </a>
+      <nav class="nav" aria-label="Huvudmeny">
+        <a href="index.html" data-i18n="nav.ads" aria-current="page">Reklamplats</a>
+        <a href="produktion.html" data-i18n="nav.prod">Produktion</a>
+        <a href="om-oss.html" data-i18n="nav.about">Om oss</a>
+        <button type="button" class="lang-btn" id="lang-toggle" aria-label="Byt språk / Change language">EN</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ===================== START =====================
+         Rubriken nedan har siffran [ANTAL] – den ändras i config.js (stats > perDay).
+         Texten under rubriken ändrar du direkt här. Engelsk text ändrar du i lang.js. -->
+    <section class="hero" aria-labelledby="om-rubrik">
+      <div class="wrap">
+        <h1 id="om-rubrik" data-i18n="idx.h1">Synas av <span data-stat="perDay">[ANTAL]</span> personer varje dag</h1>
+        <p class="lead" data-i18n="idx.lead1">Maltrom Media är ett reklamskärmsföretag. Din annons visas i butiks- och restaurangfönster runt omkring Malmö där folk redan går förbi.</p>
+        <p class="lead" data-i18n="idx.lead2">Det passar dig som har en butik eller produkt som du vill marknadsföra eller sprida, en förening, ett event eller en nyhet som fler i Malmö ska få veta om.</p>
+        <div class="btn-row">
+          <a class="btn" href="#priser" data-i18n="idx.btn.prices">Se priser</a>
+          <a class="btn ghost" href="#bestall" data-i18n="idx.btn.order">Beställ plats</a>
+        </div>
+
+        <!-- PLATSHÅLLARE: stor bild på en skärm i ett butiksfönster. Se README.md för hur du lägger in en bild. -->
+        <div class="ph wide hero-img" role="img" aria-label="Platshållare för bild på en skärm i ett butiksfönster"><span data-i18n="ph.soon">Bild kommer</span></div>
+      </div>
+    </section>
+
+    <!-- ===================== SIFFROR =====================
+         Tre rutor som visar räckvidd. Det första talet kommer från config.js (perDay).
+         Byt texterna här om du vill visa andra siffror. -->
+    <section id="siffror" aria-labelledby="siffror-rubrik">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 data-i18n="idx.stats.h" id="siffror-rubrik">Din annons syns hela dagen</h2>
+          <p class="lead" data-i18n="idx.stats.lead">Annonsen går på loop på skärmar där folk redan går förbi.</p>
+        </div>
+        <div class="stats">
+          <div class="stat">
+            <span class="num"><span data-stat="perDay">[ANTAL]</span></span>
+            <p class="label" data-i18n="idx.stat1">personer per dag kan se din annons</p>
+          </div>
+          <div class="stat">
+            <span class="num">24 h</span>
+            <p class="label" data-i18n="idx.stat2">Annonsen visas 24 timmar om dagen</p>
+          </div>
+          <div class="stat">
+            <span class="num" data-i18n="idx.stat3.n">7–30</span>
+            <p class="label" data-i18n="idx.stat3">dagar – du väljer hur länge du syns</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== PRISER =====================
+         Ändra priset på två ställen per paket: här (texten) och i formuläret längre ner (listan "Paket"),
+         annars stämmer de inte med varandra. Priserna är exklusive moms. -->
+    <section id="priser" aria-labelledby="priser-rubrik">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 data-i18n="idx.prices.h" id="priser-rubrik">Priser</h2>
+          <p class="lead" data-i18n="idx.prices.lead">Välj hur länge du vill synas. Alla priser är exklusive moms.</p>
+        </div>
+
+        <div class="prices">
+          <article class="card price-card">
+            <div class="days" data-i18n="idx.p7">7 dagar</div>
+            <div class="price">449 kr</div>
+            <div class="vat" data-i18n="idx.vat">exklusive moms</div>
+            <p class="desc" data-i18n="idx.p7d">Din annons visas på loop, 24 timmar om dagen, i 7 dagar.</p>
+            <a class="btn" href="#bestall" data-i18n="idx.order" data-package="7 dagar – 449 kr">Beställ</a>
+          </article>
+          <article class="card price-card">
+            <div class="days" data-i18n="idx.p14">14 dagar</div>
+            <div class="price">749 kr</div>
+            <div class="vat" data-i18n="idx.vat2">exklusive moms</div>
+            <p class="desc" data-i18n="idx.p14d">Din annons visas på loop, 24 timmar om dagen, i 14 dagar.</p>
+            <a class="btn" href="#bestall" data-i18n="idx.order2" data-package="14 dagar – 749 kr">Beställ</a>
+          </article>
+          <article class="card price-card">
+            <div class="days" data-i18n="idx.p30">30 dagar</div>
+            <div class="price">1249 kr</div>
+            <div class="vat" data-i18n="idx.vat3">exklusive moms</div>
+            <p class="desc" data-i18n="idx.p30d">Din annons visas på loop, 24 timmar om dagen, i 30 dagar.</p>
+            <a class="btn" href="#bestall" data-i18n="idx.order3" data-package="30 dagar – 1249 kr">Beställ</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ANNONSFORMAT ===================== -->
+    <section id="format" aria-labelledby="format-rubrik">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 data-i18n="idx.fmt.h" id="format-rubrik">Annonsformat</h2>
+        </div>
+        <div class="spec">
+          <div class="card">
+            <span class="big" data-i18n="idx.fmt1.big">10 sek</span>
+            <h3 data-i18n="idx.fmt1.h3">Längd</h3>
+            <p data-i18n="idx.fmt1.p">10 sekunder per annons.</p>
+          </div>
+          <div class="card">
+            <span class="big" data-i18n="idx.fmt2.big">Stående</span>
+            <h3 data-i18n="idx.fmt2.h3">Riktning</h3>
+            <p data-i18n="idx.fmt2.p">Stående reklam, i 1080×1920 eller 2160×3840.</p>
+          </div>
+          <div class="card">
+            <span class="big">MP4 · JPG · PNG</span>
+            <h3 data-i18n="idx.fmt3.h3">Filer</h3>
+            <p data-i18n="idx.fmt3.p">Video som MP4. Bild som JPG eller PNG.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SKÄRMARNA =====================
+         PLATSHÅLLARE: två mockupbilder. Texten under bilden (t.ex. "Triangeln, Malmö") ändrar du här. -->
+    <section id="skarmarna" aria-labelledby="skarmar-rubrik">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 data-i18n="idx.scr.h" id="skarmar-rubrik">Skärmarna</h2>
+          <p class="lead" data-i18n="idx.scr.lead">Så kan din annons se ut på en skärm.</p>
+        </div>
+        <div class="places">
+          <figure class="place">
+            <div class="ph vertical" role="img" aria-label="Platshållare för mockupbild, Triangeln"><span data-i18n="ph.soon2">Bild kommer</span></div>
+            <figcaption>Triangeln, Malmö</figcaption>
+          </figure>
+          <figure class="place">
+            <div class="ph vertical" role="img" aria-label="Platshållare för mockupbild, Hyllie"><span data-i18n="ph.soon3">Bild kommer</span></div>
+            <figcaption>Hyllie, Malmö</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SÅ BESTÄLLER DU ===================== -->
+    <section id="sa-bestaller-du" aria-labelledby="steg-rubrik">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 data-i18n="idx.steps.h" id="steg-rubrik">Så beställer du</h2>
+        </div>
+        <ol class="steps">
+          <li><h3 data-i18n="idx.s1.h">Välj paket</h3><p data-i18n="idx.s1.p">7 dagar, 14 dagar eller 30 dagar.</p></li>
+          <li><h3 data-i18n="idx.s2.h">Fyll i formuläret</h3><p data-i18n="idx.s2.p">Skriv ditt namn eller företagsnamn, din e-postadress och vilket paket du vill ha.</p></li>
+          <li><h3 data-i18n="idx.s3.h">Få en faktura</h3><p data-i18n="idx.s3.p">När vi har fått din beställning skickar vi en faktura.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===================== BESTÄLLNINGSFORMULÄR =====================
+         Hur formuläret skickas ställer du in i config.js (formEndpoint). Se README.md.
+         Paketlistan (<option>) måste ha samma priser som priskorten ovan. -->
+    <section id="bestall" aria-labelledby="bestall-rubrik">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 data-i18n="idx.form.h" id="bestall-rubrik">Beställ plats</h2>
+        </div>
+        <form id="order-form" class="form-card" novalidate>
+          <div class="field">
+            <label data-i18n="idx.form.name" for="namn">Namn eller företagsnamn</label>
+            <input type="text" id="namn" name="namn" autocomplete="organization" required>
+          </div>
+          <div class="field">
+            <label data-i18n="idx.form.email" for="epost">E-postadress</label>
+            <input type="email" id="epost" name="epost" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label data-i18n="idx.form.pkg" for="paket">Paket</label>
+            <select id="paket" name="paket" required>
+              <option value="" data-i18n="idx.form.choose">Välj paket</option>
+              <option value="7 dagar – 449 kr" data-i18n="idx.form.o7">7 dagar – 449 kr</option>
+              <option value="14 dagar – 749 kr" data-i18n="idx.form.o14">14 dagar – 749 kr</option>
+              <option value="30 dagar – 1249 kr" data-i18n="idx.form.o30">30 dagar – 1249 kr</option>
+            </select>
+          </div>
+          <button class="btn" type="submit" data-i18n="idx.form.send">Skicka beställning</button>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+          <p class="fine" data-i18n="idx.form.fine">Priserna är exklusive moms. Dina uppgifter används bara för att kontakta dig om din beställning.</p>
+        </form>
+      </div>
+    </section>
+
+    <!-- ===================== VILLKOR =====================
+         Varje punkt är en <li>. Lägg till, ta bort eller ändra punkter genom att kopiera ett <li>-block.
+         Engelsk text för varje punkt står i lang.js (nycklar som börjar med "terms."). -->
+    <section id="villkor" aria-labelledby="villkor-rubrik">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 data-i18n="terms.h" id="villkor-rubrik">Villkor</h2>
+          <p class="lead" data-i18n="terms.lead">Villkor för annonsering på Maltrom Medias skärmar.</p>
+        </div>
+        <div class="terms">
+          <ol class="terms-list">
+            <li>
+              <h3 data-i18n="terms.1.h">Tjänsten</h3>
+              <p data-i18n="terms.1.p">Maltrom Media tillhandahåller annonsplats på digitala skärmar i butiks- och restaurangfönster i Malmö. Annonsören är den som lägger en beställning.</p>
+            </li>
+            <li>
+              <h3 data-i18n="terms.2.h">Visning</h3>
+              <p data-i18n="terms.2.p">Annonsen visas på loop, 24 timmar om dagen, under den period som annonsören har valt: 7, 14 eller 30 dagar.</p>
+            </li>
+            <li>
+              <h3 data-i18n="terms.3.h">Annonsmaterial</h3>
+              <p data-i18n="terms.3.p">Annonsen ska vara 10 sekunder lång och ha stående format, 1080×1920 eller 2160×3840. Video levereras som MP4 och bild som JPG eller PNG. Annonsören ansvarar för att materialet följer denna specifikation.</p>
+            </li>
+            <li>
+              <h3 data-i18n="terms.4.h">Innehåll och lagenlighet</h3>
+              <p data-i18n="terms.4.p">Annonsens innehåll ska vara lagligt. Maltrom Media kontrollerar innehållet innan annonsen visas och kan avvisa en annons som inte uppfyller kraven. För vissa branscher, till exempel casino, alkohol och tobak, kan särskilda regler gälla.</p>
+            </li>
+            <li>
+              <h3 data-i18n="terms.5.h">Politisk reklam</h3>
+              <p data-i18n="terms.5.p">För politisk reklam gäller särskilda regler enligt EU:s förordning om politisk reklam. Annonsören ska ange att annonsen är politisk reklam när beställningen läggs. Läs vår policy och fyll i formuläret:</p>
+              <p><a href="assets/pdf/politisk-reklam.pdf" data-i18n="terms.5.link" target="_blank" rel="noopener">Policy och formulär kring politisk reklam (PDF)</a></p>
+            </li>
+            <li>
+              <h3 data-i18n="terms.6.h">Spelreklam</h3>
+              <p data-i18n="terms.6.p">Spelreklam får bara visas för spel som omfattas av en giltig svensk spellicens och ska följa våra riktlinjer:</p>
+              <p><a href="assets/pdf/spelreklam.pdf" data-i18n="terms.6.link" target="_blank" rel="noopener">Riktlinjer för spelreklam (PDF)</a></p>
+            </li>
+            <li>
+              <h3 data-i18n="terms.7.h">Priser och betalning</h3>
+              <p data-i18n="terms.7.p">Alla priser anges exklusive moms. När Maltrom Media har tagit emot en beställning skickas en faktura till annonsören.</p>
+            </li>
+            <li>
+              <h3 data-i18n="terms.8.h">Frågor</h3>
+              <p><span data-i18n="terms.8.p">Frågor om villkoren besvaras via</span> <a data-link="email" data-text="email" href="mailto:maltrommedia@gmail.com">maltrommedia@gmail.com</a> <span data-i18n="terms.8.or">eller telefon</span> <a data-link="phone" data-text="phoneDisplay" href="tel:+46739083952">0739083952</a>.</p>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================== SIDFOT (samma på alla sidor) =====================
+       - Org.nummer: ändras i config.js (orgNr).
+       - Telefon, e-post, Instagram och TikTok: ändras i config.js.
+       - PDF-filerna ligger i mappen assets/pdf/ . Byt ut en PDF genom att lägga en ny fil med samma namn. -->
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <img src="assets/logo.png" alt="Maltrom Media" width="103" height="38">
+        <div class="social">
+          <p class="social-title" data-i18n="foot.follow">Följ oss på sociala medier</p>
+          <div class="social-links">
+            <!-- Vill du ha plattformarnas logotyper? Se README.md, "Instagram och TikTok". -->
+            <a class="social-link" data-link="instagram" href="https://www.instagram.com/maltrommedia" target="_blank" rel="noopener" aria-label="Maltrom Media på Instagram">Instagram</a>
+            <a class="social-link" data-link="tiktok" href="https://www.tiktok.com/@maltrommedia" target="_blank" rel="noopener" aria-label="Maltrom Media på TikTok">TikTok</a>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <p class="f-title" data-i18n="foot.contact">Kontakt</p>
+        <ul class="f-list">
+          <li><a data-link="phone" data-text="phoneDisplay" href="tel:+46739083952">0739083952</a></li>
+          <li><a data-link="email" data-text="email" href="mailto:maltrommedia@gmail.com">maltrommedia@gmail.com</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="f-title" data-i18n="foot.links">Länkar</p>
+        <ul class="f-list">
+          <li><a href="index.html#villkor" data-i18n="foot.terms">Villkor</a></li>
+          <li><a href="assets/pdf/politisk-reklam.pdf" data-i18n="foot.political" target="_blank" rel="noopener">Policy och formulär kring politisk reklam (PDF)</a></li>
+          <li><a href="assets/pdf/spelreklam.pdf" data-i18n="foot.gambling" target="_blank" rel="noopener">Riktlinjer för spelreklam (PDF)</a></li>
+        </ul>
+      </div>
+
+      <!-- RADEN LÄNGST NER. Org.nummer hämtas från config.js. -->
+      <p class="copy">
+        © 2026 Maltrom Media ·
+        <span data-i18n="foot.firm">Enskild firma</span> ·
+        <span data-org-row><span data-i18n="foot.org">Org.nr</span> <span data-config="orgNr">040829-9055</span> ·</span>
+        Malmö
+      </p>
+    </div>
+  </footer>
+
+  <!-- Skripten: config.js = dina uppgifter, lang.js = engelska texter, script.js = funktioner -->
+  <script src="config.js"></script>
+  <script src="lang.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

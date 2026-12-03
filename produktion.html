@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="title.prod">Produktion – Maltrom Media</title>
+  <meta name="description" content="Maltrom Media skapar bilder och video åt företag, för annonser på våra skärmar eller för din egen marknadsföring.">
+
+  <!-- IKONEN PÅ WEBBLÄSARENS FLIK: filen assets/favicon.png (samma logotyp som i toppen).
+       Vill du byta ikon: ersätt den filen med en ny bild med samma namn. -->
+  <link rel="icon" type="image/png" sizes="256x256" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+  <!-- Utseendet (färger, typsnitt, bakgrund) styrs av style.css -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===================== MENY LÄNGST UPP (samma på alla sidor) =====================
+       Logotypen är filen assets/logo.png. Menylänkarna ändrar du här.
+       Språkknappen (SV/EN) fungerar automatiskt via lang.js. -->
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html" aria-label="Maltrom Media – startsidan">
+        <img src="assets/logo.png" alt="Maltrom Media" width="119" height="44">
+      </a>
+      <nav class="nav" aria-label="Huvudmeny">
+        <a href="index.html" data-i18n="nav.ads">Reklamplats</a>
+        <a href="produktion.html" data-i18n="nav.prod" aria-current="page">Produktion</a>
+        <a href="om-oss.html" data-i18n="nav.about">Om oss</a>
+        <button type="button" class="lang-btn" id="lang-toggle" aria-label="Byt språk / Change language">EN</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ===================== START (PRODUKTION) =====================
+         Knappen "Kontakta oss" öppnar ett mejl till dig. Mejlets ämne och text ändrar du i
+         attributen data-subject-sv / data-body-sv (svenska) och data-subject-en / data-body-en (engelska). -->
+    <section class="hero" aria-labelledby="prod-rubrik">
+      <div class="wrap">
+        <h1 data-i18n="prod.h1" id="prod-rubrik">Vi skapar reklamen åt dig</h1>
+        <p class="lead" data-i18n="prod.lead1">Maltrom Media tar fram bilder och video åt företag. Du kan använda materialet i din egen marknadsföring, eller visa det på våra skärmar i Malmö.</p>
+        <p class="lead" data-i18n="prod.lead2">Har du ingen bild eller video till din annons? Vi skapar den åt dig.</p>
+        <div class="btn-row">
+          <a class="btn" data-link="email" data-subject-sv="Förfrågan om bild och video" data-subject-en="Enquiry about photo and video" data-body-sv="Hej!%0A%0AJag vill veta mer om bild eller video från Maltrom Media.%0A%0AFöretag:%0AVad jag vill ha (bild, video eller båda):%0A" data-body-en="Hello!%0A%0AI would like to know more about photo or video from Maltrom Media.%0A%0ACompany:%0AWhat I want (photo, video or both):%0A" href="mailto:maltrommedia@gmail.com" data-i18n="prod.btn">Kontakta oss</a>
+          <a class="btn ghost" href="#jobb" data-i18n="prod.btn.work">Se tidigare jobb</a>
+        </div>
+
+        <!-- PLATSHÅLLARE: stor bild högst upp på Produktion-sidan -->
+        <div class="ph wide hero-img" role="img" aria-label="Platshållare för bild från en produktion"><span data-i18n="ph.soon4">Bild kommer</span></div>
+      </div>
+    </section>
+
+    <!-- ===================== TJÄNSTER =====================
+         Tre tjänster: bild, video, båda. Byt texten under varje bild här.
+         PLATSHÅLLARE: varje .ph är en plats för en egen bild. -->
+    <section id="tjanster" aria-labelledby="tjanster-rubrik">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 data-i18n="prod.srv.h" id="tjanster-rubrik">Det här kan vi skapa åt dig</h2>
+        </div>
+        <div class="services">
+          <figure class="service">
+            <div class="ph wide" role="img" aria-label="Platshållare för bild, tjänsten Bild"><span data-i18n="ph.soon5">Bild kommer</span></div>
+            <h3 data-i18n="prod.srv1.h">Bild</h3>
+            <p data-i18n="prod.srv1.p">Vi tar fram bilder som visar din verksamhet, dina produkter och din plats. Bilderna anpassas till våra skärmar och kan användas i annonser, på sociala medier och på din hemsida.</p>
+          </figure>
+          <figure class="service">
+            <div class="ph wide" role="img" aria-label="Platshållare för bild, tjänsten Video"><span data-i18n="ph.soon6">Bild kommer</span></div>
+            <h3 data-i18n="prod.srv2.h">Video</h3>
+            <p data-i18n="prod.srv2.p">Vi filmar och klipper korta videor åt företag. Videon kan göras i rätt format för våra skärmar, med 10 sekunder i stående format, eller för din egen marknadsföring.</p>
+          </figure>
+          <figure class="service">
+            <div class="ph wide" role="img" aria-label="Platshållare för bild, tjänsten Bild och video"><span data-i18n="ph.soon7">Bild kommer</span></div>
+            <h3 data-i18n="prod.srv3.h">Bild och video</h3>
+            <p data-i18n="prod.srv3.p">Vill du ha både bilder och video får du ett sammanhållet material som passar ihop, framtaget i samma produktion.</p>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SÅ GÅR DET TILL =====================
+         Priset visas inte på hemsidan. Kunden mejlar vad den vill ha och får en offert. -->
+    <section id="sa-gar-det-till" aria-labelledby="gar-rubrik">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 data-i18n="prod.how.h" id="gar-rubrik">Så går det till</h2>
+        </div>
+        <ol class="steps">
+          <li><h3 data-i18n="prod.h1s.h">Kontakta oss</h3><p data-i18n="prod.h1s.p">Skicka ett mejl och berätta vad du vill ha: bild, video eller båda.</p></li>
+          <li><h3 data-i18n="prod.h2s.h">Få en offert</h3><p data-i18n="prod.h2s.p">Vi går igenom din förfrågan och skickar en offert.</p></li>
+          <li><h3 data-i18n="prod.h3s.h">Vi skapar materialet</h3><p data-i18n="prod.h3s.p">När du har godkänt offerten producerar vi det du har beställt.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===================== TIDIGARE JOBB =====================
+         PLATSHÅLLARE: byt ut varje "Bild kommer"-ruta mot en bild eller film (se README.md).
+         Lägg till ett jobb genom att kopiera ett <figure>-block. -->
+    <section id="jobb" aria-labelledby="jobb-rubrik">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 data-i18n="prod.work.h" id="jobb-rubrik">Tidigare jobb</h2>
+        </div>
+        <div class="work-grid">
+          <figure class="work"><div class="ph wide" role="img" aria-label="Platshållare, Pågen"><span data-i18n="ph.s8">Bild kommer</span></div><h3>Pågen</h3></figure>
+          <figure class="work"><div class="ph wide" role="img" aria-label="Platshållare, Östra Leader Skåne"><span data-i18n="ph.s9">Bild kommer</span></div><h3>Östra Leader Skåne</h3></figure>
+          <figure class="work"><div class="ph wide" role="img" aria-label="Platshållare, Spazio i Malmö"><span data-i18n="ph.s10">Bild kommer</span></div><h3>Spazio i Malmö</h3></figure>
+          <figure class="work"><div class="ph wide" role="img" aria-label="Platshållare, Tawana"><span data-i18n="ph.s11">Bild kommer</span></div><h3>Tawana</h3></figure>
+          <figure class="work"><div class="ph wide" role="img" aria-label="Platshållare, Gem Burger i Emporia"><span data-i18n="ph.s12">Bild kommer</span></div><h3>Gem Burger i Emporia</h3></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== KONTAKT ===================== -->
+    <section id="kontakt" aria-labelledby="kontakt-rubrik">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 data-i18n="prod.contact.h" id="kontakt-rubrik">Kontakta oss</h2>
+          <p class="lead" data-i18n="prod.contact.lead">Berätta vad du vill ha, så skickar vi en offert.</p>
+        </div>
+        <ul class="contact-list">
+          <li><a data-link="email" data-text="email" href="mailto:maltrommedia@gmail.com">maltrommedia@gmail.com</a></li>
+          <li><a data-link="phone" data-text="phoneDisplay" href="tel:+46739083952">0739083952</a></li>
+        </ul>
+        <div class="btn-row">
+          <a class="btn" data-link="email" data-subject-sv="Förfrågan om bild och video" data-subject-en="Enquiry about photo and video" data-body-sv="Hej!%0A%0AJag vill veta mer om bild eller video från Maltrom Media.%0A%0AFöretag:%0AVad jag vill ha (bild, video eller båda):%0A" data-body-en="Hello!%0A%0AI would like to know more about photo or video from Maltrom Media.%0A%0ACompany:%0AWhat I want (photo, video or both):%0A" href="mailto:maltrommedia@gmail.com" data-i18n="prod.btn2">Kontakta oss</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================== SIDFOT (samma på alla sidor) =====================
+       - Org.nummer: ändras i config.js (orgNr).
+       - Telefon, e-post, Instagram och TikTok: ändras i config.js.
+       - PDF-filerna ligger i mappen assets/pdf/ . Byt ut en PDF genom att lägga en ny fil med samma namn. -->
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <img src="assets/logo.png" alt="Maltrom Media" width="103" height="38">
+        <div class="social">
+          <p class="social-title" data-i18n="foot.follow">Följ oss på sociala medier</p>
+          <div class="social-links">
+            <!-- Vill du ha plattformarnas logotyper? Se README.md, "Instagram och TikTok". -->
+            <a class="social-link" data-link="instagram" href="https://www.instagram.com/maltrommedia" target="_blank" rel="noopener" aria-label="Maltrom Media på Instagram">Instagram</a>
+            <a class="social-link" data-link="tiktok" href="https://www.tiktok.com/@maltrommedia" target="_blank" rel="noopener" aria-label="Maltrom Media på TikTok">TikTok</a>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <p class="f-title" data-i18n="foot.contact">Kontakt</p>
+        <ul class="f-list">
+          <li><a data-link="phone" data-text="phoneDisplay" href="tel:+46739083952">0739083952</a></li>
+          <li><a data-link="email" data-text="email" href="mailto:maltrommedia@gmail.com">maltrommedia@gmail.com</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="f-title" data-i18n="foot.links">Länkar</p>
+        <ul class="f-list">
+          <li><a href="index.html#villkor" data-i18n="foot.terms">Villkor</a></li>
+          <li><a href="assets/pdf/politisk-reklam.pdf" data-i18n="foot.political" target="_blank" rel="noopener">Policy och formulär kring politisk reklam (PDF)</a></li>
+          <li><a href="assets/pdf/spelreklam.pdf" data-i18n="foot.gambling" target="_blank" rel="noopener">Riktlinjer för spelreklam (PDF)</a></li>
+        </ul>
+      </div>
+
+      <!-- RADEN LÄNGST NER. Org.nummer hämtas från config.js. -->
+      <p class="copy">
+        © 2026 Maltrom Media ·
+        <span data-i18n="foot.firm">Enskild firma</span> ·
+        <span data-org-row><span data-i18n="foot.org">Org.nr</span> <span data-config="orgNr">040829-9055</span> ·</span>
+        Malmö
+      </p>
+    </div>
+  </footer>
+
+  <!-- Skripten: config.js = dina uppgifter, lang.js = engelska texter, script.js = funktioner -->
+  <script src="config.js"></script>
+  <script src="lang.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
