@@ -16,7 +16,7 @@ const SITE_CONFIG = {
   // ---- Org.nummer (visas längst ner på alla sidor) ----
   // För en enskild firma är org.numret ditt personnummer.
   // Vill du dölja det: sätt orgNr till "" (tomt) så visas ingen siffra.
-  orgNr: "040829-9055",
+  orgNr: "040829-9000",
 
   // ---- Sociala medier (länkarna i sidfoten) ----
   instagram: "https://www.instagram.com/maltrommedia",
