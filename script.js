@@ -11,6 +11,19 @@
 //   4. Beställningsformuläret (kontroll av fälten och skickning).
 // =====================================================================
 
+// =====================================================================
+// Maltrom Media – funktioner (script.js)
+//
+// Du behöver normalt inte ändra något här. Dina uppgifter ändrar du i config.js
+// och de engelska texterna i lang.js.
+//
+// Den här filen gör fyra saker:
+//   1. Fyller i uppgifter från config.js (e-post, telefon, org.nr, siffror, sociala medier).
+//   2. Språkknappen SV/EN (använder texterna i lang.js).
+//   3. Knapparna "Beställ" på priskorten väljer rätt paket i formuläret.
+//   4. Beställningsformuläret (kontroll av fälten och skickning).
+// =====================================================================
+
 (function () {
   "use strict";
 
@@ -155,7 +168,8 @@
         var response = await fetch(endpoint, {
           method: "POST",
           headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify({ namn: namn, epost: epost, paket: paket }),
+          // "email" gör att du kan svara kunden direkt från Formspree-mejlet, "_subject" blir mejlets ämnesrad
+          body: JSON.stringify({ namn: namn, epost: epost, email: epost, paket: paket, _subject: m.subject + paket }),
         });
         if (!response.ok) throw new Error("fel");
         form.reset();

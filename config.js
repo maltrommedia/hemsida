@@ -35,5 +35,5 @@ const SITE_CONFIG = {
   // Tomt = kundens e-postprogram öppnas med ett färdigt mejl till dig.
   // Fyll i adressen från en formulärtjänst (t.ex. Formspree) så skickas beställningen direkt
   // som e-post till dig. Se README.md.
-  formEndpoint: "",   // t.ex. "https://formspree.io/f/xxxxxxxx"
+  formEndpoint: "https://formspree.io/f/mwlbernw",   // t.ex. "https://formspree.io/f/xxxxxxxx"
 };
