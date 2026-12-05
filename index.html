@@ -11,6 +11,9 @@
   <link rel="icon" type="image/png" sizes="256x256" href="assets/favicon.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 
+  <!-- MÖRKT LÄGE: den här raden slår på mörkt läge direkt om besökaren har valt det tidigare (så att sidan inte blinkar vitt). -->
+  <script>try{if(localStorage.getItem("maltrom-theme")==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
+
   <!-- Utseendet (färger, typsnitt, bakgrund) styrs av style.css -->
   <link rel="stylesheet" href="style.css">
 </head>
@@ -22,13 +25,16 @@
   <header class="site-header">
     <div class="wrap">
       <a class="brand" href="index.html" aria-label="Maltrom Media – startsidan">
-        <img src="assets/logo.png" alt="Maltrom Media" width="119" height="44">
+        <img class="logo-light" src="assets/logo.png" alt="Maltrom Media" width="119" height="44">
+        <img class="logo-dark" src="assets/logo-white.png" alt="Maltrom Media" width="119" height="44">
       </a>
       <nav class="nav" aria-label="Huvudmeny">
         <a href="index.html" data-i18n="nav.ads" aria-current="page">Reklamplats</a>
         <a href="produktion.html" data-i18n="nav.prod">Produktion</a>
         <a href="om-oss.html" data-i18n="nav.about">Om oss</a>
         <button type="button" class="lang-btn" id="lang-toggle" aria-label="Byt språk / Change language">EN</button>
+        <!-- Reglaget för mörkt läge (dark mode). Funktionen finns i script.js, färgerna i style.css. -->
+        <button type="button" class="theme-switch" id="theme-toggle" role="switch" aria-checked="false" aria-label="Mörkt läge" title="Mörkt läge"><span class="knob"><svg viewBox="0 0 24 24" width="11" height="11" aria-hidden="true"><path fill="currentColor" d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></span></button>
       </nav>
     </div>
   </header>
@@ -212,49 +218,20 @@
     <!-- ===================== VILLKOR =====================
          Varje punkt är en <li>. Lägg till, ta bort eller ändra punkter genom att kopiera ett <li>-block.
          Engelsk text för varje punkt står i lang.js (nycklar som börjar med "terms."). -->
+    <!-- ===================== VILLKOR =====================
+         Kort sammanfattning (3–4 meningar). Knappen "Läs mer" öppnar hela villkoren i assets/pdf/villkor.pdf.
+         Vill du byta hela villkoren: lägg en ny PDF med samma namn i assets/pdf/ . -->
     <section id="villkor" aria-labelledby="villkor-rubrik">
       <div class="wrap">
         <div class="section-head">
           <h2 data-i18n="terms.h" id="villkor-rubrik">Villkor</h2>
-          <p class="lead" data-i18n="terms.lead">Villkor för annonsering på Maltrom Medias skärmar.</p>
         </div>
         <div class="terms">
-          <ol class="terms-list">
-            <li>
-              <h3 data-i18n="terms.1.h">Tjänsten</h3>
-              <p data-i18n="terms.1.p">Maltrom Media tillhandahåller annonsplats på digitala skärmar i butiks- och restaurangfönster i Malmö. Annonsören är den som lägger en beställning.</p>
-            </li>
-            <li>
-              <h3 data-i18n="terms.2.h">Visning</h3>
-              <p data-i18n="terms.2.p">Annonsen visas på loop, 24 timmar om dagen, under den period som annonsören har valt: 7, 14 eller 30 dagar.</p>
-            </li>
-            <li>
-              <h3 data-i18n="terms.3.h">Annonsmaterial</h3>
-              <p data-i18n="terms.3.p">Annonsen ska vara 10 sekunder lång och ha stående format, 1080×1920 eller 2160×3840. Video levereras som MP4 och bild som JPG eller PNG. Annonsören ansvarar för att materialet följer denna specifikation.</p>
-            </li>
-            <li>
-              <h3 data-i18n="terms.4.h">Innehåll och lagenlighet</h3>
-              <p data-i18n="terms.4.p">Annonsens innehåll ska vara lagligt. Maltrom Media kontrollerar innehållet innan annonsen visas och kan avvisa en annons som inte uppfyller kraven. För vissa branscher, till exempel casino, alkohol och tobak, kan särskilda regler gälla.</p>
-            </li>
-            <li>
-              <h3 data-i18n="terms.5.h">Politisk reklam</h3>
-              <p data-i18n="terms.5.p">För politisk reklam gäller särskilda regler enligt EU:s förordning om politisk reklam. Annonsören ska ange att annonsen är politisk reklam när beställningen läggs. Läs vår policy och fyll i formuläret:</p>
-              <p><a href="assets/pdf/politisk-reklam.pdf" data-i18n="terms.5.link" target="_blank" rel="noopener">Policy och formulär kring politisk reklam (PDF)</a></p>
-            </li>
-            <li>
-              <h3 data-i18n="terms.6.h">Spelreklam</h3>
-              <p data-i18n="terms.6.p">Spelreklam får bara visas för spel som omfattas av en giltig svensk spellicens och ska följa våra riktlinjer:</p>
-              <p><a href="assets/pdf/spelreklam.pdf" data-i18n="terms.6.link" target="_blank" rel="noopener">Riktlinjer för spelreklam (PDF)</a></p>
-            </li>
-            <li>
-              <h3 data-i18n="terms.7.h">Priser och betalning</h3>
-              <p data-i18n="terms.7.p">Alla priser anges exklusive moms. När Maltrom Media har tagit emot en beställning skickas en faktura till annonsören.</p>
-            </li>
-            <li>
-              <h3 data-i18n="terms.8.h">Frågor</h3>
-              <p><span data-i18n="terms.8.p">Frågor om villkoren besvaras via</span> <a data-link="email" data-text="email" href="mailto:maltrommedia@gmail.com">maltrommedia@gmail.com</a> <span data-i18n="terms.8.or">eller telefon</span> <a data-link="phone" data-text="phoneDisplay" href="tel:+46739083952">0739083952</a>.</p>
-            </li>
-          </ol>
+          <p data-i18n="terms.summary">Din annons visas på loop, dygnet runt, under den period du har valt: 7, 14 eller 30 dagar. Annonsen ska vara 10 sekunder lång och ha stående format. Innehållet ska vara lagligt, och Maltrom Media kan avvisa en annons som inte uppfyller kraven. Alla priser är exklusive moms, och vi skickar en faktura när vi har tagit emot din beställning.</p>
+          <div class="btn-row">
+            <a class="btn ghost" href="assets/pdf/villkor.pdf" data-i18n="terms.more" target="_blank" rel="noopener">Läs mer</a>
+          </div>
+          <p class="terms-extra"><span data-i18n="terms.extra">Särskilda regler:</span> <a href="assets/pdf/politisk-reklam.pdf" data-i18n="terms.5.link" target="_blank" rel="noopener">Policy och formulär kring politisk reklam (PDF)</a> · <a href="assets/pdf/spelreklam.pdf" data-i18n="terms.6.link" target="_blank" rel="noopener">Riktlinjer för spelreklam (PDF)</a></p>
         </div>
       </div>
     </section>
@@ -263,18 +240,21 @@
 
   <!-- ===================== SIDFOT (samma på alla sidor) =====================
        - Org.nummer: ändras i config.js (orgNr).
-       - Telefon, e-post, Instagram och TikTok: ändras i config.js.
+       - Telefon, e-post, Instagram, TikTok och Facebook: ändras i config.js.
        - PDF-filerna ligger i mappen assets/pdf/ . Byt ut en PDF genom att lägga en ny fil med samma namn. -->
   <footer class="site-footer">
     <div class="wrap footer-grid">
       <div>
-        <img src="assets/logo.png" alt="Maltrom Media" width="103" height="38">
+        <img class="logo-light" src="assets/logo.png" alt="Maltrom Media" width="103" height="38">
+        <img class="logo-dark" src="assets/logo-white.png" alt="Maltrom Media" width="103" height="38">
         <div class="social">
           <p class="social-title" data-i18n="foot.follow">Följ oss på sociala medier</p>
           <div class="social-links">
-            <!-- Vill du ha plattformarnas logotyper? Se README.md, "Instagram och TikTok". -->
-            <a class="social-link" data-link="instagram" href="https://www.instagram.com/maltrommedia" target="_blank" rel="noopener" aria-label="Maltrom Media på Instagram">Instagram</a>
-            <a class="social-link" data-link="tiktok" href="https://www.tiktok.com/@maltrommedia" target="_blank" rel="noopener" aria-label="Maltrom Media på TikTok">TikTok</a>
+            <!-- Ikonerna ligger i assets/social/ (byt ikon genom att ersätta filen). Länkarna ändrar du i config.js.
+                 Tom länk i config.js = ikonen döljs. -->
+            <a class="social-link" data-link="instagram" href="https://www.instagram.com/maltrommedia" target="_blank" rel="noopener" aria-label="Maltrom Media på Instagram"><img src="assets/social/instagram.png" alt="" width="24" height="24"></a>
+            <a class="social-link" data-link="tiktok" href="https://www.tiktok.com/@maltrommedia" target="_blank" rel="noopener" aria-label="Maltrom Media på TikTok"><img src="assets/social/tiktok.png" alt="" width="24" height="24"></a>
+            <a class="social-link" data-link="facebook" href="#" target="_blank" rel="noopener" aria-label="Maltrom Media på Facebook" hidden><img src="assets/social/facebook.png" alt="" width="24" height="24"></a>
           </div>
         </div>
       </div>

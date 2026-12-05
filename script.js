@@ -4,24 +4,12 @@
 // Du behöver normalt inte ändra något här. Dina uppgifter ändrar du i config.js
 // och de engelska texterna i lang.js.
 //
-// Den här filen gör fyra saker:
+// Den här filen gör fem saker:
 //   1. Fyller i uppgifter från config.js (e-post, telefon, org.nr, siffror, sociala medier).
 //   2. Språkknappen SV/EN (använder texterna i lang.js).
-//   3. Knapparna "Beställ" på priskorten väljer rätt paket i formuläret.
-//   4. Beställningsformuläret (kontroll av fälten och skickning).
-// =====================================================================
-
-// =====================================================================
-// Maltrom Media – funktioner (script.js)
-//
-// Du behöver normalt inte ändra något här. Dina uppgifter ändrar du i config.js
-// och de engelska texterna i lang.js.
-//
-// Den här filen gör fyra saker:
-//   1. Fyller i uppgifter från config.js (e-post, telefon, org.nr, siffror, sociala medier).
-//   2. Språkknappen SV/EN (använder texterna i lang.js).
-//   3. Knapparna "Beställ" på priskorten väljer rätt paket i formuläret.
-//   4. Beställningsformuläret (kontroll av fälten och skickning).
+//   3. Reglaget för mörkt läge (dark mode) uppe i menyn.
+//   4. Knapparna "Beställ" på priskorten väljer rätt paket i formuläret.
+//   5. Beställningsformuläret (kontroll av fälten och skickning).
 // =====================================================================
 
 (function () {
@@ -47,7 +35,7 @@
       if (row) row.hidden = !cfg.orgNr;
     });
 
-    // Länkar: e-post, telefon, Instagram, TikTok
+    // Länkar: e-post, telefon, Instagram, TikTok, Facebook
     document.querySelectorAll("[data-link]").forEach(function (el) {
       var kind = el.getAttribute("data-link");
       if (kind === "email" && cfg.email) {
@@ -65,8 +53,12 @@
         el.setAttribute("href", "tel:" + cfg.phone);
         if (el.getAttribute("data-text") === "phoneDisplay") el.textContent = cfg.phoneDisplay || cfg.phone;
       }
-      if (kind === "instagram" && cfg.instagram) el.setAttribute("href", cfg.instagram);
-      if (kind === "tiktok" && cfg.tiktok) el.setAttribute("href", cfg.tiktok);
+      // Ikonerna för sociala medier: tom länk i config.js = ikonen döljs
+      if (kind === "instagram" || kind === "tiktok" || kind === "facebook") {
+        var url = cfg[kind];
+        if (url) el.setAttribute("href", url);
+        el.hidden = !url;
+      }
     });
   }
 
@@ -86,8 +78,36 @@
     var btn = document.getElementById("lang-toggle");
     if (btn) btn.textContent = lang === "en" ? "SV" : "EN";
 
+    updateThemeLabel();
     fillConfig(); // texterna byttes ut, så fyll i uppgifterna igen
     try { localStorage.setItem("maltrom-lang", lang); } catch (e) { /* ignoreras */ }
+  }
+
+  // ---------- 3. Mörkt läge (dark mode) ----------
+  // Reglaget i menyn har id="theme-toggle". När mörkt läge är på får <html> attributet
+  // data-theme="dark", och style.css byter då färgerna. Valet sparas i webbläsaren.
+  // (En liten rad längst upp i varje HTML-fil sätter läget direkt när sidan laddas,
+  //  så att sidan inte blinkar vitt först.)
+  var THEME_LABEL = { sv: "Mörkt läge", en: "Dark mode" };
+  var themeSwitch = document.getElementById("theme-toggle");
+
+  function isDark() {
+    return document.documentElement.getAttribute("data-theme") === "dark";
+  }
+  function updateThemeLabel() {
+    if (!themeSwitch) return;
+    themeSwitch.setAttribute("aria-checked", isDark() ? "true" : "false");
+    themeSwitch.setAttribute("aria-label", THEME_LABEL[lang]);
+    themeSwitch.setAttribute("title", THEME_LABEL[lang]);
+  }
+  if (themeSwitch) {
+    themeSwitch.addEventListener("click", function () {
+      var dark = !isDark();
+      if (dark) document.documentElement.setAttribute("data-theme", "dark");
+      else document.documentElement.removeAttribute("data-theme");
+      updateThemeLabel();
+      try { localStorage.setItem("maltrom-theme", dark ? "dark" : "light"); } catch (e) { /* ignoreras */ }
+    });
   }
 
   var saved = "sv";
@@ -100,7 +120,7 @@
   }
   applyLanguage(saved === "en" ? "en" : "sv");
 
-  // ---------- 3 + 4. Beställningsformuläret ----------
+  // ---------- 4 + 5. Beställningsformuläret ----------
   var form = document.getElementById("order-form");
   var status = document.getElementById("form-status");
   var select = document.getElementById("paket");

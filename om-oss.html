@@ -11,6 +11,9 @@
   <link rel="icon" type="image/png" sizes="256x256" href="assets/favicon.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 
+  <!-- MÖRKT LÄGE: den här raden slår på mörkt läge direkt om besökaren har valt det tidigare (så att sidan inte blinkar vitt). -->
+  <script>try{if(localStorage.getItem("maltrom-theme")==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
+
   <!-- Utseendet (färger, typsnitt, bakgrund) styrs av style.css -->
   <link rel="stylesheet" href="style.css">
 </head>
@@ -22,13 +25,16 @@
   <header class="site-header">
     <div class="wrap">
       <a class="brand" href="index.html" aria-label="Maltrom Media – startsidan">
-        <img src="assets/logo.png" alt="Maltrom Media" width="119" height="44">
+        <img class="logo-light" src="assets/logo.png" alt="Maltrom Media" width="119" height="44">
+        <img class="logo-dark" src="assets/logo-white.png" alt="Maltrom Media" width="119" height="44">
       </a>
       <nav class="nav" aria-label="Huvudmeny">
         <a href="index.html" data-i18n="nav.ads">Reklamplats</a>
         <a href="produktion.html" data-i18n="nav.prod">Produktion</a>
         <a href="om-oss.html" data-i18n="nav.about" aria-current="page">Om oss</a>
         <button type="button" class="lang-btn" id="lang-toggle" aria-label="Byt språk / Change language">EN</button>
+        <!-- Reglaget för mörkt läge (dark mode). Funktionen finns i script.js, färgerna i style.css. -->
+        <button type="button" class="theme-switch" id="theme-toggle" role="switch" aria-checked="false" aria-label="Mörkt läge" title="Mörkt läge"><span class="knob"><svg viewBox="0 0 24 24" width="11" height="11" aria-hidden="true"><path fill="currentColor" d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></span></button>
       </nav>
     </div>
   </header>
@@ -54,6 +60,8 @@
           <h2 id="milad-rubrik">Milad Miri</h2>
           <p data-i18n="about.m1">Milad Miri är grundare av Maltrom Media och filmare i Malmö.</p>
           <p data-i18n="about.m2">Han har gjort film åt bland andra Pågen, Östra Leader Skåne, Spazio i Malmö, Tawana och Gem Burger i Emporia.</p>
+          <p data-i18n="about.m3">Vid sidan av Maltrom Media driver han Maltrom Studios, där han gör egna kortfilmer och serier sedan 2024.</p>
+          <p data-i18n="about.m4">Han har också gjort praktik som grip-assistent hos Warner Bros. International Television Production Sverige.</p>
         </div>
         <figure class="place" style="margin:0">
           <div class="ph vertical" role="img" aria-label="Platshållare för bild på Milad Miri"><span data-i18n="ph.s13">Bild kommer</span></div>
@@ -78,18 +86,21 @@
 
   <!-- ===================== SIDFOT (samma på alla sidor) =====================
        - Org.nummer: ändras i config.js (orgNr).
-       - Telefon, e-post, Instagram och TikTok: ändras i config.js.
+       - Telefon, e-post, Instagram, TikTok och Facebook: ändras i config.js.
        - PDF-filerna ligger i mappen assets/pdf/ . Byt ut en PDF genom att lägga en ny fil med samma namn. -->
   <footer class="site-footer">
     <div class="wrap footer-grid">
       <div>
-        <img src="assets/logo.png" alt="Maltrom Media" width="103" height="38">
+        <img class="logo-light" src="assets/logo.png" alt="Maltrom Media" width="103" height="38">
+        <img class="logo-dark" src="assets/logo-white.png" alt="Maltrom Media" width="103" height="38">
         <div class="social">
           <p class="social-title" data-i18n="foot.follow">Följ oss på sociala medier</p>
           <div class="social-links">
-            <!-- Vill du ha plattformarnas logotyper? Se README.md, "Instagram och TikTok". -->
-            <a class="social-link" data-link="instagram" href="https://www.instagram.com/maltrommedia" target="_blank" rel="noopener" aria-label="Maltrom Media på Instagram">Instagram</a>
-            <a class="social-link" data-link="tiktok" href="https://www.tiktok.com/@maltrommedia" target="_blank" rel="noopener" aria-label="Maltrom Media på TikTok">TikTok</a>
+            <!-- Ikonerna ligger i assets/social/ (byt ikon genom att ersätta filen). Länkarna ändrar du i config.js.
+                 Tom länk i config.js = ikonen döljs. -->
+            <a class="social-link" data-link="instagram" href="https://www.instagram.com/maltrommedia" target="_blank" rel="noopener" aria-label="Maltrom Media på Instagram"><img src="assets/social/instagram.png" alt="" width="24" height="24"></a>
+            <a class="social-link" data-link="tiktok" href="https://www.tiktok.com/@maltrommedia" target="_blank" rel="noopener" aria-label="Maltrom Media på TikTok"><img src="assets/social/tiktok.png" alt="" width="24" height="24"></a>
+            <a class="social-link" data-link="facebook" href="#" target="_blank" rel="noopener" aria-label="Maltrom Media på Facebook" hidden><img src="assets/social/facebook.png" alt="" width="24" height="24"></a>
           </div>
         </div>
       </div>

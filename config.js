@@ -18,9 +18,11 @@ const SITE_CONFIG = {
   // Vill du dölja det: sätt orgNr till "" (tomt) så visas ingen siffra.
   orgNr: "040829-9000",
 
-  // ---- Sociala medier (länkarna i sidfoten) ----
+  // ---- Sociala medier (ikonerna i sidfoten) ----
+  // Varje ikon länkar hit. Är en länk tom ("") döljs ikonen.
   instagram: "https://www.instagram.com/maltrommedia",
   tiktok: "https://www.tiktok.com/@maltrommedia",
+  facebook: "",                   // t.ex. "https://www.facebook.com/dinsida" – tomt = Facebook-ikonen visas inte
 
   // ---- SIFFROR PÅ STARTSIDAN ----
   // perDay = hur många personer som kan se annonsen per dag.

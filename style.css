@@ -3,17 +3,41 @@
    Här ändrar du hur sidan ser ut. Alla sidor använder samma fil.
 
    SNABBGUIDE – vad ändrar jag?
-   - Färg på neonljuset (knappar, bakgrund, markeringar):  --neon och --neon-glow (rad ~40)
-   - Hur starkt och hur brett det blå ljuset är i sidorna:  --edge-strength och --edge-width (rad ~46)
+   - Färg på neonljuset (knappar, bakgrund, markeringar):  --neon och --neon-glow
+   - Hur starkt och hur brett det blå ljuset är i sidorna:  --edge-strength och --edge-width
    - Textfärg / grå text:  --ink och --muted
+   - Färgerna i MÖRKT LÄGE (dark mode): blocket  html[data-theme="dark"]  precis under :root
    - Hur runda hörnen är:  --radius
    - Hur bred sidan är på stor skärm:  --max
-   - Typsnitt: rubriker = "Tektur" (se h1,h2,h3 längre ner), övrig text = Arial (se body)
+   - Typsnitt: rubriker = "Tektur" (se h1,h2,h3 längre ner), övrig text = "Cabin" (se body)
    ===================================================================== */
 
 @font-face {
   font-family: "Tektur";
   src: url("assets/fonts/tektur-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Cabin = typsnittet för all vanlig text (normal 400, medium 500, fet 700). Filerna ligger i assets/fonts/. */
+@font-face {
+  font-family: "Cabin";
+  src: url("assets/fonts/cabin-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Cabin";
+  src: url("assets/fonts/cabin-latin-500-normal.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Cabin";
+  src: url("assets/fonts/cabin-latin-700-normal.woff2") format("woff2");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
@@ -27,20 +51,54 @@
   --soft: #f3f8fc;           /* mycket ljusblå bakgrund på rutor */
   --neon: #5cd6ff;           /* ljusblå neonfärg (knappar, markeringar) */
   --neon-glow: rgba(92, 214, 255, 0.55);   /* glöden runt neonfärgen */
-  --edge-strength: 0.38;     /* hur starkt det blå ljuset är längst ut i vänster/höger kant (0 = inget, 1 = max) */
+  --edge-strength: 0.42;     /* hur starkt det blå ljuset är längst ut i vänster/höger kant (0 = inget, 1 = max) */
   --edge-width: 30%;         /* hur långt in det blå ljuset når från varje sida */
   --radius: 14px;            /* rundade hörn */
   --max: 1080px;             /* max bredd på innehållet */
+
+  /* Färger som byter plats i mörkt läge */
+  --card: #ffffff;           /* bakgrund på kort, formulär och fält */
+  --on-ink: #ffffff;         /* text på svarta knappar */
+  --body-ink: #2c2f33;       /* brödtext i villkor och Om oss */
+  --header-bg: rgba(255, 255, 255, 0.86);   /* menyn längst upp */
+  --footer-bg: rgba(255, 255, 255, 0.85);   /* sidfoten */
+  --field-line: #cfd1ca;     /* kant på formulärfält */
+  --ph-line: #c9cbc4;        /* kant på platshållarrutor ("Bild kommer") */
+  --ph-stripe: rgba(0, 0, 0, 0.025);        /* ränder i platshållarrutor */
+  --ok: #1c6b00;             /* "Tack!"-text */
+  --err: #a32100;            /* felmeddelande */
+  --on-neon: #0b0b0c;        /* text på blå ytor: alltid mörk, i båda lägena */
+}
+
+/* MÖRKT LÄGE (dark mode). Det som var vitt blir svart och det som var svart blir vitt.
+   Det blå neonljuset (--neon) är samma som förut. Ändra färgerna här om du vill justera mörkt läge. */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #ffffff;
+  --muted: #a4a9b0;
+  --line: #2a2d31;
+  --bg: #000000;
+  --soft: #0f1113;
+  --card: #0d0f11;
+  --on-ink: #000000;
+  --body-ink: #e6e8ea;
+  --header-bg: rgba(0, 0, 0, 0.82);
+  --footer-bg: rgba(0, 0, 0, 0.8);
+  --field-line: #3a3e44;
+  --ph-line: #3a3e44;
+  --ph-stripe: rgba(255, 255, 255, 0.04);
+  --ok: #6fdc4f;
+  --err: #ff8a70;
 }
 
 * { box-sizing: border-box; }
 
 html { scroll-behavior: smooth; }
 
-/* ÖVRIG TEXT – Arial. Om Arial saknas används ett vanligt typsnitt i stället. */
+/* ÖVRIG TEXT – Cabin. Om Cabin inte kan laddas används Arial eller ett vanligt typsnitt i stället. */
 body {
   margin: 0;
-  font-family: Arial, Helvetica, "Helvetica Neue", sans-serif;
+  font-family: "Cabin", Arial, Helvetica, "Helvetica Neue", sans-serif;
   font-weight: 400;
   color: var(--ink);
   background: var(--bg);
@@ -48,6 +106,7 @@ body {
   -webkit-font-smoothing: antialiased;
   position: relative;
   overflow-x: hidden;
+  transition: background-color 0.25s, color 0.25s;
 }
 
 /* BAKGRUND – ljusblått neonljus som täcker hela vänstra och hela högra sidan.
@@ -99,6 +158,7 @@ p { margin: 0 0 1em; }
   padding: 4px 12px;
   border-radius: 999px;
   background: var(--neon);
+  color: var(--on-neon);
   box-shadow: 0 0 18px var(--neon-glow);
 }
 
@@ -113,7 +173,7 @@ p { margin: 0 0 1em; }
   position: sticky;
   top: 0;
   z-index: 10;
-  background: rgba(255, 255, 255, 0.86);
+  background: var(--header-bg);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--line);
@@ -126,6 +186,14 @@ p { margin: 0 0 1em; }
   padding-block: 12px;
 }
 .brand img { display: block; height: 44px; width: auto; }
+
+/* LOGOTYP: den svarta syns i ljust läge, den vita i mörkt läge (filerna assets/logo.png och assets/logo-white.png) */
+.brand img.logo-dark,
+.site-footer img.logo-dark { display: none; }
+html[data-theme="dark"] .brand img.logo-light,
+html[data-theme="dark"] .site-footer img.logo-light { display: none; }
+html[data-theme="dark"] .brand img.logo-dark,
+html[data-theme="dark"] .site-footer img.logo-dark { display: block; }
 
 .nav {
   display: flex;
@@ -145,6 +213,7 @@ p { margin: 0 0 1em; }
 .nav a:hover { border-color: var(--line); }
 .nav a[aria-current="page"] {
   background: var(--neon);
+  color: var(--on-neon);
   box-shadow: 0 0 16px var(--neon-glow);
 }
 
@@ -156,7 +225,7 @@ p { margin: 0 0 1em; }
   letter-spacing: 0.06em;
   cursor: pointer;
   color: var(--ink);
-  background: #fff;
+  background: var(--card);
   border: 1px solid var(--ink);
   border-radius: 999px;
   padding: 7px 14px;
@@ -166,8 +235,51 @@ p { margin: 0 0 1em; }
 .lang-btn:hover,
 .lang-btn:focus-visible {
   background: var(--neon);
+  color: var(--on-neon);
   box-shadow: 0 0 16px var(--neon-glow);
 }
+
+/* REGLAGE FÖR MÖRKT LÄGE (dark mode) – litet reglage i menyn. Funktionen finns i script.js (del 3). */
+.theme-switch {
+  position: relative;
+  flex: none;
+  width: 40px;
+  height: 22px;
+  padding: 0;
+  margin-left: 6px;
+  cursor: pointer;
+  color: var(--bg);
+  background: var(--card);
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  transition: background 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+.theme-switch .knob {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--bg);
+  transition: transform 0.2s;
+}
+.theme-switch .knob svg { display: block; }
+.theme-switch[aria-checked="true"] {
+  background: var(--neon);
+  border-color: var(--neon);
+  box-shadow: 0 0 14px var(--neon-glow);
+}
+.theme-switch[aria-checked="true"] .knob {
+  transform: translateX(18px);
+  background: var(--on-neon);
+  color: var(--neon);
+}
+.theme-switch:hover:not([aria-checked="true"]),
+.theme-switch:focus-visible { box-shadow: 0 0 14px var(--neon-glow); }
 
 /* Sektioner */
 section { padding-block: clamp(48px, 8vw, 88px); }
@@ -183,7 +295,7 @@ section { padding-block: clamp(48px, 8vw, 88px); }
   font-size: 1rem;
   text-decoration: none;
   cursor: pointer;
-  color: #fff;
+  color: var(--on-ink);
   background: var(--ink);
   border: 1px solid var(--ink);
   padding: 12px 24px;
@@ -193,7 +305,7 @@ section { padding-block: clamp(48px, 8vw, 88px); }
 .btn:hover,
 .btn:focus-visible {
   background: var(--neon);
-  color: var(--ink);
+  color: var(--on-neon);
   box-shadow: 0 0 22px var(--neon-glow);
 }
 .btn.ghost {
@@ -201,7 +313,7 @@ section { padding-block: clamp(48px, 8vw, 88px); }
   color: var(--ink);
   border-color: var(--ink);
 }
-.btn.ghost:hover { background: var(--neon); }
+.btn.ghost:hover { background: var(--neon); color: var(--on-neon); }
 
 .btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
 
@@ -214,7 +326,7 @@ section { padding-block: clamp(48px, 8vw, 88px); }
   gap: 20px;
 }
 .card {
-  background: #fff;
+  background: var(--card);
   border: 1px solid var(--line);
   border-radius: var(--radius);
   padding: 28px 24px;
@@ -262,6 +374,7 @@ section { padding-block: clamp(48px, 8vw, 88px); }
   border: 1px solid rgba(92, 214, 255, 0.9);
   border-radius: var(--radius);
   padding: 32px 26px;
+  color: var(--on-neon);   /* mörk text på den blå rutan, även i mörkt läge */
   box-shadow: 0 10px 36px var(--neon-glow);
 }
 .stat .num {
@@ -277,6 +390,7 @@ section { padding-block: clamp(48px, 8vw, 88px); }
 /* Markerad platshållare (t.ex. [ANTAL]) – syns tydligt så du hittar den */
 [data-stat].is-placeholder {
   background: #fff4b8;
+  color: var(--on-neon);
   border-radius: 6px;
   padding: 0 6px;
 }
@@ -314,9 +428,9 @@ section { padding-block: clamp(48px, 8vw, 88px); }
   position: relative;
   width: 100%;
   border-radius: var(--radius);
-  border: 1px dashed #c9cbc4;
+  border: 1px dashed var(--ph-line);
   background:
-    repeating-linear-gradient(45deg, rgba(0,0,0,0.025) 0 12px, rgba(0,0,0,0) 12px 24px),
+    repeating-linear-gradient(45deg, var(--ph-stripe) 0 12px, rgba(0,0,0,0) 12px 24px),
     var(--soft);
   display: grid;
   place-items: center;
@@ -343,7 +457,7 @@ section { padding-block: clamp(48px, 8vw, 88px); }
 }
 .steps li {
   counter-increment: step;
-  background: #fff;
+  background: var(--card);
   border: 1px solid var(--line);
   border-radius: var(--radius);
   padding: 24px;
@@ -357,6 +471,7 @@ section { padding-block: clamp(48px, 8vw, 88px); }
   margin-bottom: 14px;
   border-radius: 50%;
   background: var(--neon);
+  color: var(--on-neon);
   box-shadow: 0 0 14px var(--neon-glow);
   font-weight: 700;
 }
@@ -366,7 +481,7 @@ section { padding-block: clamp(48px, 8vw, 88px); }
 /* Formulär */
 .form-card {
   max-width: 560px;
-  background: #fff;
+  background: var(--card);
   border: 1px solid var(--line);
   border-radius: var(--radius);
   padding: 28px;
@@ -383,8 +498,8 @@ input, select, textarea {
   font-family: inherit;
   font-size: 1rem;
   color: var(--ink);
-  background: #fff;
-  border: 1px solid #cfd1ca;
+  background: var(--card);
+  border: 1px solid var(--field-line);
   border-radius: 10px;
   padding: 12px 14px;
 }
@@ -403,32 +518,20 @@ input:focus, select:focus, textarea:focus {
   font-weight: 500;
   min-height: 1.4em;
 }
-.form-status.ok { color: #1c6b00; }
-.form-status.err { color: #a32100; }
+.form-status.ok { color: var(--ok); }
+.form-status.err { color: var(--err); }
 
-/* Villkor */
+/* VILLKOR – kort sammanfattning på sidan, hela villkoren ligger i PDF-filen assets/pdf/villkor.pdf */
 .terms {
   background: var(--soft);
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  padding: 8px 28px;
+  padding: 26px 28px;
   max-width: 760px;
 }
-.terms-list {
-  list-style: none;
-  counter-reset: term;
-  margin: 0;
-  padding: 0;
-}
-.terms-list li {
-  counter-increment: term;
-  padding: 20px 0;
-  border-bottom: 1px solid var(--line);
-}
-.terms-list li:last-child { border-bottom: 0; }
-.terms-list h3 { font-size: 1.05rem; margin-bottom: 6px; }
-.terms-list h3::before { content: counter(term) ". "; }
-.terms-list p { margin: 0; color: #2c2f33; }
+.terms p { margin: 0 0 18px; color: var(--body-ink); }
+.terms .btn-row { margin-top: 0; }
+.terms .terms-extra { margin: 16px 0 0; font-size: 0.92rem; color: var(--muted); }
 .terms a { text-underline-offset: 3px; }
 
 /* TJÄNSTER (Produktion-sidan): tre kort med bild */
@@ -437,7 +540,25 @@ input:focus, select:focus, textarea:focus {
   grid-template-columns: repeat(3, 1fr);
   gap: 24px;
 }
-.service { margin: 0; }
+/* HOVER (musen över en ruta): rutan blir lite större och får en blå glow-kant, som priskorten.
+   padding + negativ marginal gör att layouten ser likadan ut som förut när musen inte är över rutan. */
+.service,
+.work {
+  position: relative;
+  margin: -13px;
+  padding: 12px;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s, background 0.25s;
+}
+.service:hover,
+.work:hover {
+  z-index: 1;
+  transform: translateY(-3px) scale(1.03);
+  background: var(--card);
+  border-color: var(--neon);
+  box-shadow: 0 0 0 1px var(--neon), 0 10px 40px var(--neon-glow);
+}
 .service .ph { margin-bottom: 16px; }
 .service h3 { margin-bottom: 8px; }
 .service p { margin: 0; color: var(--muted); }
@@ -449,7 +570,7 @@ input:focus, select:focus, textarea:focus {
   gap: 40px;
   align-items: start;
 }
-.split p { color: #2c2f33; max-width: 62ch; }
+.split p { color: var(--body-ink); max-width: 62ch; }
 
 /* Portfolio / tidigare jobb */
 .work-grid {
@@ -457,7 +578,6 @@ input:focus, select:focus, textarea:focus {
   grid-template-columns: repeat(3, 1fr);
   gap: 22px;
 }
-.work { margin: 0; }
 .work .ph { margin-bottom: 12px; }
 .work h3 { margin: 0; }
 
@@ -471,14 +591,14 @@ input:focus, select:focus, textarea:focus {
   font-size: 1.1rem;
 }
 .contact-list a { text-decoration-thickness: 2px; text-underline-offset: 4px; }
-.contact-list a:hover { background: var(--neon); }
+.contact-list a:hover { background: var(--neon); color: var(--on-neon); }
 
 /* FOOTER (längst ner) – tre kolumner: logotyp + sociala medier, kontakt, länkar */
 .site-footer {
   border-top: 1px solid var(--line);
   padding-block: 40px 28px;
   font-size: 0.92rem;
-  background: rgba(255, 255, 255, 0.85);
+  background: var(--footer-bg);
 }
 .footer-grid {
   display: grid;
@@ -495,7 +615,7 @@ input:focus, select:focus, textarea:focus {
 }
 .f-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .site-footer a { text-underline-offset: 3px; }
-.site-footer a:hover { background: var(--neon); }
+.site-footer a:hover { background: var(--neon); color: var(--on-neon); }
 .site-footer .copy {
   grid-column: 1 / -1;
   color: var(--muted);
@@ -506,19 +626,36 @@ input:focus, select:focus, textarea:focus {
 
 .social-title { font-weight: 700; margin: 0 0 8px; }
 .social-links { display: flex; gap: 10px; flex-wrap: wrap; }
+
+/* IKONER FÖR SOCIALA MEDIER (filerna ligger i assets/social/ – byt en ikon genom att ersätta filen).
+   Ikonerna är svarta och blir vita i mörkt läge. Ikonens storlek ändrar du med width/height på .social-link img. */
 .social-link {
-  text-decoration: none;
-  font-weight: 700;
-  padding: 8px 18px;
-  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
   border: 1px solid var(--ink);
-  transition: background 0.2s, box-shadow 0.2s;
+  text-decoration: none;
+  transition: background 0.2s, box-shadow 0.2s, transform 0.2s;
 }
+.social-link[hidden] { display: none; }
+.site-footer .social-link img {
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  display: block;
+}
+html[data-theme="dark"] .site-footer .social-link img { filter: invert(1); }
 .site-footer a.social-link:hover,
 .site-footer a.social-link:focus-visible {
   background: var(--neon);
   box-shadow: 0 0 18px var(--neon-glow);
+  transform: translateY(-2px);
 }
+html[data-theme="dark"] .site-footer a.social-link:hover img,
+html[data-theme="dark"] .site-footer a.social-link:focus-visible img { filter: none; }
 
 .visually-hidden {
   position: absolute !important;
@@ -545,6 +682,6 @@ input:focus, select:focus, textarea:focus {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .card, .btn, .nav a { transition: none; }
-  .card:hover { transform: none; }
+  .card, .btn, .nav a, .service, .work, .social-link, .theme-switch .knob { transition: none; }
+  .card:hover, .service:hover, .work:hover, .social-link:hover { transform: none; }
 }
