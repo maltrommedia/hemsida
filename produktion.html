@@ -67,19 +67,36 @@
         <div class="section-head">
           <h2 data-i18n="prod.srv.h" id="tjanster-rubrik">Det här kan vi skapa åt dig</h2>
         </div>
+        <!-- ===== BILD / VIDEO / BILD OCH VIDEO (alla från Tawana) =====
+             Varje ruta är en <div class="media"> med en eller flera <div class="slide">.
+             • Fler bilder:  kopiera en <div class="slide">…</div>-rad och byt filnamn i src="…" (bilder ligger i assets/tawana/).
+             • Hur länge varje bild visas: data-time="4" (sekunder). Filmens startpunkt: data-start="5" (sekunder in i filmen).
+             • "single" på rutan = bara en film som går på loop hela tiden (ingen bildväxling).
+             Bildväxlingen sköts av galleri.js, utseendet av style.css (".media"). -->
         <div class="services">
           <figure class="service">
-            <div class="ph wide" role="img" aria-label="Platshållare för bild, tjänsten Bild"><span data-i18n="ph.soon5">Bild kommer</span></div>
+            <div class="media" aria-label="Bilder från Tawana">
+              <div class="slide is-active"><img src="assets/tawana/bild-1.webp" alt="Tawana: skål med kyckling, yoghurt, sesamfrön och granatäpple" loading="lazy"></div>
+              <div class="slide"><img src="assets/tawana/bild-2.webp" alt="Tawana: skål med rödlök, granatäpple, gurka och kött" loading="lazy"></div>
+              <div class="slide"><img src="assets/tawana/mix-3.webp" alt="Tawana: tallrikar med långkokt kött och grönsaker" loading="lazy"></div>
+              <div class="slide"><img src="assets/tawana/mix-1.webp" alt="Tawana: rad av tallrikar med ris" loading="lazy"></div>
+            </div>
             <h3 data-i18n="prod.srv1.h">Bild</h3>
             <p data-i18n="prod.srv1.p">Vi tar fram bilder som visar din verksamhet, dina produkter och din plats. Bilderna anpassas till våra skärmar och kan användas i annonser, på sociala medier och på din hemsida.</p>
           </figure>
           <figure class="service">
-            <div class="ph wide" role="img" aria-label="Platshållare för bild, tjänsten Video"><span data-i18n="ph.soon6">Bild kommer</span></div>
+            <div class="media single" aria-label="Film från Tawana">
+              <div class="slide is-active"><video src="assets/tawana/video.mp4" poster="assets/tawana/video.jpg" muted loop playsinline autoplay preload="metadata"></video></div>
+            </div>
             <h3 data-i18n="prod.srv2.h">Video</h3>
             <p data-i18n="prod.srv2.p">Vi filmar och klipper korta videor åt företag. Videon kan göras i rätt format för våra skärmar, med 10 sekunder i stående format, eller för din egen marknadsföring.</p>
           </figure>
           <figure class="service">
-            <div class="ph wide" role="img" aria-label="Platshållare för bild, tjänsten Bild och video"><span data-i18n="ph.soon7">Bild kommer</span></div>
+            <div class="media" aria-label="Bilder och film från Tawana">
+              <div class="slide is-active" data-time="4"><img src="assets/tawana/mix-1.webp" alt="Tawana: rad av tallrikar med ris" loading="lazy"></div>
+              <div class="slide" data-time="6" data-start="5"><video src="assets/tawana/video.mp4" poster="assets/tawana/mix-video.jpg" muted loop playsinline preload="metadata"></video></div>
+              <div class="slide" data-time="4"><img src="assets/tawana/mix-3.webp" alt="Tawana: tallrikar med långkokt kött och grönsaker" loading="lazy"></div>
+            </div>
             <h3 data-i18n="prod.srv3.h">Bild och video</h3>
             <p data-i18n="prod.srv3.p">Vill du ha både bilder och video får du ett sammanhållet material som passar ihop, framtaget i samma produktion.</p>
           </figure>
@@ -224,5 +241,7 @@
   <script src="script.js"></script>
   <!-- video.js: blur + uppspelning av filmerna under "Tidigare jobb" -->
   <script src="video.js"></script>
+  <!-- galleri.js: bildväxling och film i rutorna under "Det här kan vi skapa åt dig" -->
+  <script src="galleri.js"></script>
 </body>
 </html>

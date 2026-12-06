@@ -626,6 +626,53 @@ input:focus, select:focus, textarea:focus {
 @media (max-width: 1000px) { .work-grid.portrait { grid-template-columns: repeat(3, 1fr); } }   /* surfplatta */
 @media (max-width: 560px)  { .work-grid.portrait { grid-template-columns: repeat(2, 1fr); gap: 14px; } }  /* mobil */
 
+/* BILD / VIDEO-RUTORNA under "Det här kan vi skapa åt dig"
+   Kopplas ihop med produktion.html (klasserna "media" och "slide") och galleri.js (pilar, prickar, bildväxling). */
+.media {
+  position: relative;
+  aspect-ratio: 16 / 9;                    /* liggande ruta – ändra om du vill ha en annan form */
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: #000;
+  margin-bottom: 16px;
+}
+.slide {
+  position: absolute; inset: 0;
+  opacity: 0;
+  transition: opacity 0.6s ease;           /* hur mjukt bilderna tonar mellan varandra */
+}
+.slide.is-active { opacity: 1; }
+.slide img, .slide video {
+  display: block; width: 100%; height: 100%;
+  object-fit: cover;                       /* fyller rutan, beskär lite om formen inte stämmer */
+}
+/* Pilar (visas när musen är över rutan) */
+.media-arrow {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  width: 38px; height: 38px; border-radius: 50%;
+  border: 0; cursor: pointer;
+  background: rgba(0, 0, 0, 0.5); color: #fff; font-size: 1.4rem; line-height: 1;
+  display: grid; place-items: center; padding: 0 0 3px;
+  opacity: 0; transition: opacity 0.2s, background 0.2s;
+}
+.media-arrow:hover { background: var(--neon); color: var(--on-neon); }
+.media-arrow.prev { left: 10px; }
+.media-arrow.next { right: 10px; }
+.media:hover .media-arrow, .media:focus-within .media-arrow { opacity: 1; }
+@media (hover: none) { .media-arrow { display: none; } }   /* på mobil sveper man i stället */
+/* Prickar längst ner */
+.media-dots {
+  position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%);
+  display: flex; gap: 8px; padding: 6px 10px; border-radius: 999px;
+  background: rgba(0, 0, 0, 0.4);
+}
+.media-dots button {
+  width: 9px; height: 9px; padding: 0; border: 0; border-radius: 50%;
+  background: rgba(255, 255, 255, 0.55); cursor: pointer;
+}
+.media-dots button.is-active { background: var(--neon); }
+.media-dots button:focus-visible, .media-arrow:focus-visible { outline: 2px solid var(--neon); outline-offset: 2px; }
+
 /* Kontakt */
 .contact-list {
   list-style: none;
