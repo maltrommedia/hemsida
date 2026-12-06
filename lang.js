@@ -38,6 +38,7 @@ const EN_TEXT = {
   "ph.soon": "Image coming soon",
   "idx.stats.h": "Your ad is seen all day",
   "idx.stats.lead": "The ad runs on a loop on screens where people already walk by.",
+  "idx.stat1.pre": "up to",
   "idx.stat1": "people per day can see your ad",
   "idx.stat2": "The ad is shown 24 hours a day",
   "idx.stat3": "days – you choose how long you are seen",
