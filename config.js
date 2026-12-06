@@ -30,7 +30,7 @@ const SITE_CONFIG = {
   // Ersätt "[ANTAL]" med din riktiga siffra, t.ex. "2 000".
   // Så länge det står "[ANTAL]" visas det gulmarkerat så att du ser att det saknas.
   stats: {
-    perDay: "[ANTAL]",
+    perDay: "3000",
   },
 
   // ---- Beställningsformuläret ----
