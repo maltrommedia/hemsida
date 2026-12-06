@@ -125,9 +125,8 @@ const EN_TEXT = {
   "about.p1": "Maltrom Media is a screen advertising company in Malmö. We show ads on digital screens in shop and restaurant windows around the city, where people already walk by.",
   "about.p2": "We work with local businesses, associations, events, organisations and other operations. We also create images and video for businesses, for ads on the screens or for their own marketing.",
   "about.m1": "Milad Miri is the founder of Maltrom Media and a filmmaker based in Malmö.",
-  "about.m2": "He has made films for clients including Pågen, Östra Leader Skåne, Spazio i Malmö, Tawana and Gem Burger in Emporia.",
+  "about.m2": "He has worked on several short films, both writing and directing them. He has also produced several educational films for Pågen and created marketing material for several restaurants in Malmö.",
   "ph.s13": "Image coming soon",
-  "about.m3": "Alongside Maltrom Media he runs Maltrom Studios, where he has been making his own short films and series since 2024.",
-  "about.m4": "He has also done an internship as a grip assistant at Warner Bros. International Television Production Sverige.",
+  "about.m3": "He has also done an internship at Warner Bros. Sverige.",
   "about.contact.h": "Contact"
 };
