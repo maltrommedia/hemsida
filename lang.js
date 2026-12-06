@@ -16,7 +16,7 @@ const EN_TEXT = {
   "foot.follow": "Follow us on social media",
   "foot.firm": "Sole proprietorship",
   "foot.org": "Org. no.",
-  "idx.h1": "Be seen by <span data-stat=\"perDay\">[ANTAL]</span> people every day",
+  "idx.h1": "Reach several thousand people with your ad every day",
   "idx.stat3.n": "7–30",
   "idx.fmt1.big": "10 sec",
   "idx.fmt2.big": "Portrait",
