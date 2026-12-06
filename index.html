@@ -70,9 +70,10 @@
         </div>
         <div class="stats">
           <div class="stat">
-            <!-- "upp till" står i liten stil framför siffran. Vill du ta bort det: radera hela raden <span class="prefix">…</span>.
-                 Storleken på "upp till" ändrar du med font-size i style="…" (0.4em = 40 % av siffrans storlek). -->
-            <span class="num"><span class="prefix" data-i18n="idx.stat1.pre" style="font-family:'Cabin',Arial,sans-serif;font-size:0.4em;font-weight:500;letter-spacing:0.05em;text-transform:uppercase;margin-right:8px">upp till</span><span data-stat="perDay">[ANTAL]</span></span>
+            <!-- "upp till" är en liten text OVANFÖR siffran. Vill du ta bort den: radera hela raden <span class="prefix">…</span>.
+                 Storleken ändrar du med font-size i style="…" (0.4em = 40 % av siffrans storlek).
+                 Hur högt över siffran den står ändrar du med top (mer minus = högre upp). -->
+            <span class="num" style="position:relative"><span class="prefix" data-i18n="idx.stat1.pre" style="position:absolute;top:-1.2em;left:0;white-space:nowrap;font-family:'Cabin',Arial,sans-serif;font-size:0.4em;font-weight:500;letter-spacing:0.06em;text-transform:uppercase">upp till</span><span data-stat="perDay">[ANTAL]</span></span>
             <p class="label" data-i18n="idx.stat1">personer per dag kan se din annons</p>
           </div>
           <div class="stat">
