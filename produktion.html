@@ -103,19 +103,50 @@
     </section>
 
     <!-- ===================== TIDIGARE JOBB =====================
-         PLATSHÅLLARE: byt ut varje "Bild kommer"-ruta mot en bild eller film (se README.md).
-         Lägg till ett jobb genom att kopiera ett <figure>-block. -->
+         Stående filmer (9:16). Alla är suddiga (blur) tills man håller musen över en film – då spelas just den
+         upp på loop och blir skarp. På mobil/surfplatta: tryck på filmen. Bara en film spelas åt gången.
+         Det är video.js som gör uppspelningen och style.css (".vid") som gör blur och ▶-ikonen.
+
+         BYTA FILM:   byt filnamn i src="…" och poster="…" (filerna ligger i assets/video/).
+         LÄGGA TILL:  kopiera ett helt <figure>-block nedan och byt namn + filnamn.
+         TA BORT:     radera ett helt <figure>-block.
+         Filmer: MP4 (H.264), stående 720×1280, helst under 5 MB var. poster = stillbild (jpg) som syns innan filmen spelas. -->
     <section id="jobb" aria-labelledby="jobb-rubrik">
       <div class="wrap">
         <div class="section-head">
           <h2 data-i18n="prod.work.h" id="jobb-rubrik">Tidigare jobb</h2>
         </div>
-        <div class="work-grid">
-          <figure class="work"><div class="ph wide" role="img" aria-label="Platshållare, Pågen"><span data-i18n="ph.s8">Bild kommer</span></div><h3>Pågen</h3></figure>
-          <figure class="work"><div class="ph wide" role="img" aria-label="Platshållare, Östra Leader Skåne"><span data-i18n="ph.s9">Bild kommer</span></div><h3>Östra Leader Skåne</h3></figure>
-          <figure class="work"><div class="ph wide" role="img" aria-label="Platshållare, Spazio i Malmö"><span data-i18n="ph.s10">Bild kommer</span></div><h3>Spazio i Malmö</h3></figure>
-          <figure class="work"><div class="ph wide" role="img" aria-label="Platshållare, Tawana"><span data-i18n="ph.s11">Bild kommer</span></div><h3>Tawana</h3></figure>
-          <figure class="work"><div class="ph wide" role="img" aria-label="Platshållare, Gem Burger i Emporia"><span data-i18n="ph.s12">Bild kommer</span></div><h3>Gem Burger i Emporia</h3></figure>
+        <div class="work-grid portrait">
+          <figure class="work">
+            <div class="vid" tabindex="0" role="button" aria-label="Spela filmen: Pågen">
+              <video muted loop playsinline preload="metadata" poster="assets/video/pagen.jpg" src="assets/video/pagen.mp4"></video>
+            </div>
+            <h3>Pågen</h3>
+          </figure>
+          <figure class="work">
+            <div class="vid" tabindex="0" role="button" aria-label="Spela filmen: Östra Leader Skåne">
+              <video muted loop playsinline preload="metadata" poster="assets/video/leader.jpg" src="assets/video/leader.mp4"></video>
+            </div>
+            <h3>Östra Leader Skåne</h3>
+          </figure>
+          <figure class="work">
+            <div class="vid" tabindex="0" role="button" aria-label="Spela filmen: Spazio i Malmö">
+              <video muted loop playsinline preload="metadata" poster="assets/video/spazio.jpg" src="assets/video/spazio.mp4"></video>
+            </div>
+            <h3>Spazio i Malmö</h3>
+          </figure>
+          <figure class="work">
+            <div class="vid" tabindex="0" role="button" aria-label="Spela filmen: Tawana">
+              <video muted loop playsinline preload="metadata" poster="assets/video/tawana.jpg" src="assets/video/tawana.mp4"></video>
+            </div>
+            <h3>Tawana</h3>
+          </figure>
+          <figure class="work">
+            <div class="vid" tabindex="0" role="button" aria-label="Spela filmen: Gem Burger i Emporia">
+              <video muted loop playsinline preload="metadata" poster="assets/video/gem.jpg" src="assets/video/gem.mp4"></video>
+            </div>
+            <h3>Gem Burger i Emporia</h3>
+          </figure>
         </div>
       </div>
     </section>
@@ -191,5 +222,7 @@
   <script src="config.js"></script>
   <script src="lang.js"></script>
   <script src="script.js"></script>
+  <!-- video.js: blur + uppspelning av filmerna under "Tidigare jobb" -->
+  <script src="video.js"></script>
 </body>
 </html>
