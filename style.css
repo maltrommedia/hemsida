@@ -445,6 +445,15 @@ section { padding-block: clamp(48px, 8vw, 88px); }
 .ph.square { aspect-ratio: 1 / 1; }
 .ph.banner { aspect-ratio: 21 / 9; }
 .hero-img { margin-top: 36px; }
+/* Den stora bilden högst upp på Index och Produktion (en riktig bild, inte platshållare) */
+img.hero-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;                    /* bildens form – ändra om du byter till en annan form */
+  object-fit: cover;
+  border-radius: var(--radius);
+}
 
 /* Steg */
 .steps {
