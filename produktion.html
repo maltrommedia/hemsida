@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title data-i18n="title.prod">Produktion – Maltrom Media</title>
-  <meta name="description" content="Maltrom Media skapar bilder och video åt företag, för annonser på våra skärmar eller för din egen marknadsföring.">
+  <meta name="description" content="Maltrom Media skapar film och foto för företag, organisationer och verksamheter: reklamfilm, innehåll till sociala medier, mat- och produktfoto, företagspresentationer och film från event.">
 
   <!-- IKONEN PÅ WEBBLÄSARENS FLIK: filen assets/favicon.png (samma logotyp som i toppen).
        Vill du byta ikon: ersätt den filen med en ny bild med samma namn. -->
@@ -46,9 +46,9 @@
          attributen data-subject-sv / data-body-sv (svenska) och data-subject-en / data-body-en (engelska). -->
     <section class="hero" aria-labelledby="prod-rubrik">
       <div class="wrap">
-        <h1 data-i18n="prod.h1" id="prod-rubrik">Vi skapar reklamen åt dig</h1>
-        <p class="lead" data-i18n="prod.lead1">Maltrom Media tar fram bilder och video åt företag. Du kan använda materialet i din egen marknadsföring, eller visa det på våra skärmar i Malmö.</p>
-        <p class="lead" data-i18n="prod.lead2">Har du ingen bild eller video till din annons? Vi skapar den åt dig.</p>
+        <h1 data-i18n="prod.h1" id="prod-rubrik">Vi skapar film och foto för företag, organisationer och verksamheter</h1>
+        <p class="lead" data-i18n="prod.lead1">Maltrom Media gör allt från reklamfilm, innehåll till sociala medier och mat- och produktfoto till företagspresentationer och film från event.</p>
+        <p class="lead" data-i18n="prod.lead2">Vi har bland annat tagit fram utbildningsfilmer åt Pågen och marknadsföringsmaterial åt restauranger i Malmö. Materialet kan användas i din egen marknadsföring eller visas på våra skärmar.</p>
         <div class="btn-row">
           <a class="btn" data-link="email" data-subject-sv="Förfrågan om bild och video" data-subject-en="Enquiry about photo and video" data-body-sv="Hej!%0A%0AJag vill veta mer om bild eller video från Maltrom Media.%0A%0AFöretag:%0AVad jag vill ha (bild, video eller båda):%0A" data-body-en="Hello!%0A%0AI would like to know more about photo or video from Maltrom Media.%0A%0ACompany:%0AWhat I want (photo, video or both):%0A" href="mailto:maltrommedia@gmail.com" data-i18n="prod.btn">Kontakta oss</a>
           <a class="btn ghost" href="#jobb" data-i18n="prod.btn.work">Se tidigare jobb</a>
@@ -104,6 +104,25 @@
       </div>
     </section>
 
+    <!-- ===================== VAD VI GÖR =====================
+         Kort förklaring av hur en produktion går till, i fyra steg. Varje ruta är en <li>.
+         Lägga till eller ta bort en ruta: kopiera eller radera ett helt <li>-block (4 rutor ser bäst ut på dator).
+         Engelsk text står i lang.js (nycklar som börjar med "prod.do"). Utseendet styrs av ".phases" i style.css. -->
+    <section id="vad-vi-gor" aria-labelledby="gor-rubrik">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 data-i18n="prod.do.h" id="gor-rubrik">Vad vi gör</h2>
+          <p class="lead" data-i18n="prod.do.lead">Så här går en produktion till hos Maltrom Media.</p>
+        </div>
+        <ul class="phases">
+          <li><h3 data-i18n="prod.do1.h">Idé och planering</h3><p data-i18n="prod.do1.p">Vi tar reda på vad du vill uppnå och planerar filmen eller fotograferingen tillsammans med dig.</p></li>
+          <li><h3 data-i18n="prod.do2.h">Inspelning</h3><p data-i18n="prod.do2.p">Vi filmar och fotograferar materialet.</p></li>
+          <li><h3 data-i18n="prod.do3.h">Redigering</h3><p data-i18n="prod.do3.p">Vi klipper ihop och färdigställer materialet.</p></li>
+          <li><h3 data-i18n="prod.do4.h">Leverans</h3><p data-i18n="prod.do4.p">Du får det färdiga materialet i de format du behöver.</p></li>
+        </ul>
+      </div>
+    </section>
+
     <!-- ===================== SÅ GÅR DET TILL =====================
          Priset visas inte på hemsidan. Kunden mejlar vad den vill ha och får en offert. -->
     <section id="sa-gar-det-till" aria-labelledby="gar-rubrik">
@@ -139,30 +158,35 @@
               <video muted loop playsinline preload="metadata" poster="assets/video/pagen.jpg" src="assets/video/pagen.mp4"></video>
             </div>
             <h3>Pågen</h3>
+            <p class="work-text" data-i18n="prod.w1">Utbildningsfilmer om truckar och utrymning vid brand, samt inspelning av ett årsmöte i Göteborg.</p>
           </figure>
           <figure class="work">
             <div class="vid" tabindex="0" role="button" aria-label="Spela filmen: Östra Leader Skåne">
               <video muted loop playsinline preload="metadata" poster="assets/video/leader.jpg" src="assets/video/leader.mp4"></video>
             </div>
             <h3>Östra Leader Skåne</h3>
+            <p class="work-text" data-i18n="prod.w2">Film om leaderprojektet ”Havsalger på tallriken”, inspelad vid Vårhallen utanför Simrishamn.</p>
           </figure>
           <figure class="work">
             <div class="vid" tabindex="0" role="button" aria-label="Spela filmen: Spazio i Malmö">
               <video muted loop playsinline preload="metadata" poster="assets/video/spazio.jpg" src="assets/video/spazio.mp4"></video>
             </div>
             <h3>Spazio i Malmö</h3>
+            <p class="work-text" data-i18n="prod.w3">Marknadsföringsfilm för restaurang i Malmö.</p>
           </figure>
           <figure class="work">
             <div class="vid" tabindex="0" role="button" aria-label="Spela filmen: Tawana">
               <video muted loop playsinline preload="metadata" poster="assets/video/tawana.jpg" src="assets/video/tawana.mp4"></video>
             </div>
             <h3>Tawana</h3>
+            <p class="work-text" data-i18n="prod.w4">Mat-foto och film för restaurang.</p>
           </figure>
           <figure class="work">
             <div class="vid" tabindex="0" role="button" aria-label="Spela filmen: Gem Burger i Emporia">
               <video muted loop playsinline preload="metadata" poster="assets/video/gem.jpg" src="assets/video/gem.mp4"></video>
             </div>
             <h3>Gem Burger i Emporia</h3>
+            <p class="work-text" data-i18n="prod.w5">Marknadsföringsfilm för restaurang i Emporia.</p>
           </figure>
         </div>
       </div>
@@ -173,7 +197,7 @@
       <div class="wrap">
         <div class="section-head">
           <h2 data-i18n="prod.contact.h" id="kontakt-rubrik">Kontakta oss</h2>
-          <p class="lead" data-i18n="prod.contact.lead">Berätta vad du vill ha, så skickar vi en offert.</p>
+          <p class="lead" data-i18n="prod.contact.lead">Kontakta oss via mejl och berätta kort vad du letar efter, eller beskriv projektet med några rader, så hör vi av oss.</p>
         </div>
         <ul class="contact-list">
           <li><a data-link="email" data-text="email" href="mailto:maltrommedia@gmail.com">maltrommedia@gmail.com</a></li>
